@@ -1,0 +1,74 @@
+img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderHistory() {
+      const list = JSON.parse(localStorage.getItem('navip_logs') || '[]');
+      if (!list.length) {
+        historyBox.innerHTML = '<span class="muted">Chưa có đơn nào.</span>';
+        return;
+      }
+      historyBox.innerHTML = list.map(item => `
+        <div class="log-item">
+          <strong>${item.customer}</strong> — ${item.plan} (<strong>${item.amount}</strong>)<br/>
+          <span class="muted">${item.time} • ${item.billName || 'Không ảnh'}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('saveWebhookBtn').addEventListener('click', () => {
+      localStorage.setItem('navip_webhook', webhookInput.value.trim());
+      showStatus('ok', 'Đã lưu link Webhook vào trình duyệt.');
+    });
+
+    document.getElementById('billForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = webhookInput.value.trim() || DEFAULT_WEBHOOK_URL;
+      const file = document.getElementById('billFile').files[0];
+
+      const payload = {
+        customer: document.getElementById('customer').value.trim(),
+        plan: document.getElementById('plan').value.trim(),
+        amount: document.getElementById('amount').value.trim(),
+        note: document.getElementById('note').value.trim(),
+        billBase64: '',
+        billMime: '',
+        billName: ''
+      };
+
+      if (file) {
+        const compressed = await fileToCompressedBase64(file);
+        Object.assign(payload, compressed);
+      }
+
+      const logs = JSON.parse(localStorage.getItem('navip_logs') || '[]');
+      logs.unshift({
+        time: new Date().toLocaleString('vi-VN'),
+        customer: payload.customer,
+        plan: payload.plan,
+        amount: payload.amount,
+        billName: payload.billName
+      });
+      localStorage.setItem('navip_logs', JSON.stringify(logs.slice(0, 20)));
+      renderHistory();
+
+      localStorage.setItem('navip_webhook', url);
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      showStatus('ok', 'Đã gửi xác nhận! Kiểm tra Google Sheets và Telegram để xác nhận.');
+      e.target.reset();
+      webhookInput.value = url;
+    });
+
+    renderHistory();
+  </script>
+</body>
+</html>
