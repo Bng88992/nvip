@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVIP.COM • Web Mẹ Tổng Quản Lý</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #FFF0F5; --grid: rgba(255, 166, 196, 0.25); --shell: #FFC2D4;
+      --panel: #FFF9FB; --card: #FFFFFF; --soft: #FFE4EC; --mint: #E8FFF4;
+      --accent: #FF8FB1; --ink: #4A3531; --muted: #856268;
+    }
+    body {
+      margin: 0; min-height: 100vh; font-family: 'Quicksand', sans-serif; color: var(--ink);
+      background-color: var(--bg);
+      background-image: linear-gradient(90deg, var(--grid) 50%, transparent 50%), linear-gradient(var(--grid) 50%, transparent 50%);
+      background-size: 28px 28px;
+    }
+    .neo-card { background: var(--card); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+    .neo-btn { border: 1.5px solid var(--ink); box-shadow: 0 2px 0 var(--ink); transition: transform .08s ease; }
+    .neo-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+    .font-display { font-family: 'Fredoka', sans-serif; }
+  </style>
+</head>
+<body class="p-3 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-4">
+    <!-- Top bar -->
+    <header class="neo-card rounded-3xl px-4 py-3 bg-[var(--shell)] flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-display text-xl sm:text-2xl font-bold">👑 NAVIP.COM • WEB MẸ TỔNG QUẢN LÝ</h1>
+        <p class="text-xs font-bold text-[var(--muted)]">Đồng bộ thời gian thực với Web Con (cùng origin qua BroadcastChannel + localStorage)</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span id="sync-status" class="px-3 py-1 rounded-full bg-[var(--mint)] border border-[var(--ink)]">🟢 Sẵn sàng đồng bộ</span>
+        <button onclick="pushConfigToChild()" class="neo-btn px-3.5 py-1.5 rounded-full bg-[var(--accent)] text-[#2D1820]">🚀 Đẩy sang Web Con</button>
+        <button onclick="exportConfig()" class="neo-btn px-3 py-1.5 rounded-full bg-white">⬇️ Xuất JSON</button>
+        <label class="neo-btn px-3 py-1.5 rounded-full bg-white cursor-pointer">
+          ⬆️ Nhập JSON <input type="file" accept="application/json" class="hidden" onchange="importConfig(event)" />
+        </label>
+        <button onclick="resetDefaultConfig()" class="neo-btn px-3 py-1.5 rounded-full bg-[#FFE66D]">↺ Mặc định</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-2 text-xs font-bold">
+      <button data-mtab="bank" onclick="switchMotherTab('bank')" class="mtab neo-btn px-4 py-2 rounded-full bg-[var(--accent)]">💳 Thông báo CK &amp; Đơn</button>
+      <button data-mtab="toggles" onclick="switchMotherTab('toggles')" class="mtab neo-btn px-4 py-2 rounded-full bg-white">🔌 Bật / Tắt tính năng</button>
+      <button data-mtab="texts" onclick="switchMotherTab('texts')" class="mtab neo-btn px-4 py-2 rounded-full bg-white">✏️ Sửa chữ &amp; Link</button>
+      <button data-mtab="webhook" onclick="switchMotherTab('webhook')" class="mtab neo-btn px-4 py-2 rounded-full bg-white">🔗 Cấu hình Webhook Bank</button>
+    </div>
+
+    <!-- TAB 1: THÔNG BÁO CHUYỂN KHOẢN -->
+    <section id="mtab-bank" class="space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="neo-card rounded-2xl p-3.5">
+          <div class="text-xs font-bold text-[var(--muted)]">Tổng tiền CK hôm nay</div>
+          <div id="stat-total" class="font-display text-xl font-bold mt-1">0đ</div>
+        </div>
+        <div class="neo-card rounded-2xl p-3.5">
+          <div class="text-xs font-bold text-[var(--muted)]">Giao dịch đã khớp</div>
+          <div id="stat-matched" class="font-display text-xl font-bold mt-1 text-emerald-700">0</div>
+        </div>
+        <div class="neo-card rounded-2xl p-3.5">
+          <div class="text-xs font-bold text-[var(--muted)]">Chờ xác nhận</div>
+          <div id="stat-pending" class="font-display text-xl font-bold mt-1 text-amber-700">0</div>
+        </div>
+        <div class="neo-card rounded-2xl p-3.5">
+          <div class="text-xs font-bold text-[var(--muted)]">Âm thanh báo CK</div>
+          <button onclick="toggleAlertSound()" id="alert-sound-btn" class="neo-btn mt-1 px-3 py-1 rounded-full bg-[var(--mint)] text-xs font-bold">🔔 Đang bật</button>
+        </div>
+      </div>
+
+      <div class="neo-card rounded-3xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display font-bold text-base">📥 Giả lập / Test thông báo chuyển khoản</h2>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <button onclick="simulateTransfer('NAVIP WINK SVIP', 120000, 'VCB')" class="neo-btn px-3 py-1 rounded-full bg-[var(--soft)]">+ Test 120k (VCB)</button>
+            <button onclick="simulateTransfer('NAVIP MEITU VIP', 55000, 'MB')" class="neo-btn px-3 py-1 rounded-full bg-[var(--soft)]">+ Test 55k (MB)</button>
+            <button onclick="clearTransfers()" class="neo-btn px-3 py-1 rounded-full bg-white">Xóa lịch sử</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs font-bold">
+          <input id="sim-bank" placeholder="Ngân hàng (VD: Vietcombank)" class="px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+          <input id="sim-amount" type="number" placeholder="Số tiền (VNĐ)" class="px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+          <input id="sim-content" placeholder="Nội dung CK (VD: NAVIP WINK)" class="px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+          <button onclick="submitSimulatedTransfer()" class="neo-btn rounded-xl bg-[var(--accent)] py-2">Gửi thông báo CK</button>
+        </div>
+      </div>
+
+      <div class="neo-card rounded-3xl p-4 overflow-x-auto">
+        <h2 class="font-display font-bold text-base mb-3">🧾 Nhật ký chuyển khoản realtime</h2>
+        <table class="w-full text-xs font-bold border-collapse">
+          <thead>
+            <tr class="bg-[var(--soft)] border-b-2 border-[var(--ink)]">
+              <th class="p-2 text-left">Thời gian</th>
+              <th class="p-2 text-left">Ngân hàng</th>
+              <th class="p-2 text-right">Số tiền</th>
+              <th class="p-2 text-left">Nội dung CK</th>
+              <th class="p-2 text-center">Trạng thái</th>
+              <th class="p-2 text-center">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="tx-tbody" class="divide-y divide-[var(--ink)]/20"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: BẬT / TẮT TÍNH NĂNG -->
+    <section id="mtab-toggles" class="hidden neo-card rounded-3xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display font-bold text-base">🔌 Công tắc bật/tắt toàn bộ tính năng Web Con</h2>
+        <div class="flex gap-2 text-xs font-bold">
+          <button onclick="setAllFeatures(true)" class="neo-btn px-3 py-1 rounded-full bg-[var(--mint)]">Bật tất cả</button>
+          <button onclick="setAllFeatures(false)" class="neo-btn px-3 py-1 rounded-full bg-[var(--soft)]">Tắt tất cả</button>
+        </div>
+      </div>
+      <div id="toggle-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs font-bold"></div>
+    </section>
+
+    <!-- TAB 3: THAY ĐỔI CHỮ & LINK -->
+    <section id="mtab-texts" class="hidden neo-card rounded-3xl p-4 space-y-3 text-xs font-bold">
+      <h2 class="font-display font-bold text-base">✏️ Chỉnh sửa chữ, logo, marquee &amp; thông tin CK</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="space-y-1">
+          <span>Tiêu đề trang (title)</span>
+          <input id="txt-pageTitle" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Tên trên Header</span>
+          <input id="txt-headerBrand" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Logo Banner lớn</span>
+          <input id="txt-logoText" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Phụ đề Banner</span>
+          <input id="txt-bannerSub" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1 sm:col-span-2">
+          <span>Chữ chạy Marquee (phân cách bằng dấu |)</span>
+          <input id="txt-marquee" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Link Fanpage Facebook</span>
+          <input id="txt-fbUrl" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Chữ nút Fanpage</span>
+          <input id="txt-fbLabel" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Tiêu đề danh mục 1</span>
+          <input id="txt-catXinhDep" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Tiêu đề danh mục 2</span>
+          <input id="txt-catChinhSua" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Tiêu đề danh mục 3</span>
+          <input id="txt-catHocTap" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Cú pháp / STK hiển thị ở tab Chuyển khoản</span>
+          <input id="txt-bankNote" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+      </div>
+      <div class="pt-2">
+        <button onclick="saveTextsAndSync()" class="neo-btn px-5 py-2 rounded-full bg-[var(--accent)] text-[#2D1820]">💾 Lưu chữ &amp; Đồng bộ ngay</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: WEBHOOK BANK -->
+    <section id="mtab-webhook" class="hidden neo-card rounded-3xl p-4 space-y-3 text-xs font-bold">
+      <h2 class="font-display font-bold text-base">🔗 Kết nối thông báo CK tự động (SePay / Casso / Backend riêng)</h2>
+      <p class="text-[var(--muted)]">
+        Trình duyệt tĩnh không tự đọc SMS/App ngân hàng được vì lý do bảo mật. Để nhận CK tự động, bạn trỏ Webhook ngân hàng (SePay/Casso) về endpoint của bạn, sau đó đẩy JSON về Web Mẹ qua WebSocket/SSE hoặc `POST` vào bridge.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="space-y-1">
+          <span>Endpoint SSE / Stream (tùy chọn)</span>
+          <input id="wh-streamUrl" placeholder="https://api.navip.com/bank-stream" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+        <label class="space-y-1">
+          <span>Từ khóa khớp đơn (VD: NAVIP)</span>
+          <input id="wh-keyword" placeholder="NAVIP" class="w-full px-3 py-2 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+        </label>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="saveWebhookConfig()" class="neo-btn px-4 py-2 rounded-full bg-[var(--mint)]">Lưu cấu hình Webhook</button>
+        <button onclick="connectStream()" class="neo-btn px-4 py-2 rounded-full bg-[var(--accent)] text-[#2D1820]">Kết nối Stream</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CONFIG_KEY = 'NAVIP_MASTER_CONFIG_V1';
+    const TX_KEY = 'NAVIP_BANK_TX_V1';
+    const CHANNEL_NAME = 'NAVIP_SYNC_CHANNEL';
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    const FEATURE_LIST = [
+      ['music', '🎵 Nút & nhạc nền'],
+      ['musicDrawer', '⚙️ Cài đặt nhạc nền'],
+      ['themeSelect', '🎨 Đổi giao diện (theme)'],
+      ['fanpageBtn', '💌 Nút Fanpage'],
+      ['bannerEdit', '🖼️ Đổi/khôi phục nền banner'],
+      ['mascot', '🐰 Mascot & đổi mascot'],
+      ['marquee', '📢 Thanh chữ chạy marquee'],
+      ['searchFilter', '🔍 Tìm kiếm & lọc tag'],
+      ['tabXinhDep', '🍓 Tab XINH ĐẸP'],
+      ['tabChinhSua', '✂️ Tab CHỈNH SỬA'],
+      ['tabHocTap', '📖 Tab HỌC TẬP'],
+      ['tabQuyenLoi', '👑 Tab QUYỀN LỢI'],
+      ['tabLuuY', '🐰 Tab LƯU Ý'],
+      ['tabFbBill', '📷 Tab FB • BILL'],
+      ['billUpload', '⬆️ Tải & xóa ảnh bill'],
+      ['tabChuyenKhoan', '💳 Tab CHUYỂN KHOẢN'],
+      ['tabBaoCao', '📊 Tab BÁO CÁO'],
+    ];
+
+    const DEFAULT_CONFIG = {
+      updatedAt: Date.now(),
+      alertSound: true,
+      features: Object.fromEntries(FEATURE_LIST.map(([k]) => [k, true])),
+      texts: {
+        pageTitle: 'NAVIP.COM • Web Con (Đồng bộ Web Mẹ)',
+        headerBrand: 'NAVIP.COM • Web Con',
+        logoText: 'NAVIP',
+        bannerSub: 'NAVIP.COM • BẢNG GIÁ & QUẢN LÝ',
+        marquee: '🌸 Bấm vào app để xem bảng giá chi tiết|✨ WINK & XINGTU tách riêng VIP / SVIP|📱 Mặc định 1 thiết bị • Không đổi máy / VPN / DNS|💌 Chuyển khoản xong mở Fanpage nhận acc',
+        fbUrl: 'https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr',
+        fbLabel: '💌 Fanpage',
+        catXinhDep: '🍓 XINH ĐẸP',
+        catChinhSua: '✂️ CHỈNH SỬA',
+        catHocTap: '📖 HỌC TẬP',
+        bankNote: 'MOMO • VietQR — Nhớ ghi đúng nội dung NAVIP + Tên gói',
+      },
+      webhook: { streamUrl: '', keyword: 'NAVIP' },
+    };
+
+    let config = loadConfig();
+    let transactions = loadTx();
+    let eventSource = null;
+
+    function loadConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CONFIG_KEY));
+        return {
+          ...DEFAULT_CONFIG,
+          ...(raw || {}),
+          features: { ...DEFAULT_CONFIG.features, ...(raw?.features || {}) },
+          texts: { ...DEFAULT_CONFIG.texts, ...(raw?.texts || {}) },
+          webhook: { ...DEFAULT_CONFIG.webhook, ...(raw?.webhook || {}) },
+        };
+      } catch { return structuredClone(DEFAULT_CONFIG); }
+    }
+
+    function loadTx() {
+      try { return JSON.parse(localStorage.getItem(TX_KEY)) || []; } catch { return []; }
+    }
+
+    function saveConfig(push = true) {
+      config.updatedAt = Date.now();
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+      if (push) pushConfigToChild();
+    }
+
+    function pushConfigToChild() {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+      if (bc) bc.postMessage({ type: 'CONFIG_UPDATE', payload: config });
+      const el = document.getElementById('sync-status');
+      el.textContent = '🟢 Đã đẩy lúc ' + new Date().toLocaleTimeString('vi-VN');
+    }
+
+    function switchMotherTab(tab) {
+      document.querySelectorAll('[id^="mtab-"]').forEach(s => s.classList.add('hidden'));
+      document.getElementById('mtab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.mtab').forEach(b => {
+        const active = b.dataset.mtab === tab;
+        b.classList.toggle('bg-[var(--accent)]', active);
+        b.classList.toggle('bg-white', !active);
+      });
+    }
+
+    function renderToggles() {
+      const grid = document.getElementById('toggle-grid');
+      grid.innerHTML = FEATURE_LIST.map(([key, label]) => {
+        const checked = config.features[key] !== false;
+        return `
+          <label class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-[var(--ink)] bg-[var(--panel)] cursor-pointer">
+            <span>${label}</span>
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFeature('${key}', this.checked)" class="w-4 h-4 accent-[#FF6F9C]" />
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleFeature(key, val) {
+      config.features[key] = val;
+      saveConfig(true);
+    }
+
+    function setAllFeatures(val) {
+      for (const [k] of FEATURE_LIST) config.features[k] = val;
+      renderToggles();
+      saveConfig(true);
+    }
+
+    function fillTextInputs() {
+      for (const [k, v] of Object.entries(config.texts)) {
+        const input = document.getElementById('txt-' + k);
+        if (input) input.value = v;
+      }
+      document.getElementById('wh-streamUrl').value = config.webhook.streamUrl || '';
+      document.getElementById('wh-keyword').value = config.webhook.keyword || 'NAVIP';
+      document.getElementById('alert-sound-btn').textContent = config.alertSound ? '🔔 Đang bật' : '🔕 Đã tắt';
+    }
+
+    function saveTextsAndSync() {
+      for (const k of Object.keys(config.texts)) {
+        const input = document.getElementById('txt-' + k);
+        if (input) config.texts[k] = input.value;
+      }
+      saveConfig(true);
+      alert('Đã lưu chữ và đồng bộ sang Web Con!');
+    }
+
+    function saveWebhookConfig() {
+      config.webhook.streamUrl = document.getElementById('wh-streamUrl').value.trim();
+      config.webhook.keyword = (document.getElementById('wh-keyword').value.trim() || 'NAVIP').toUpperCase();
+      saveConfig(false);
+      alert('Đã lưu cấu hình Webhook.');
+    }
+
+    function connectStream() {
+      saveWebhookConfig();
+      if (eventSource) eventSource.close();
+      if (!config.webhook.streamUrl) return alert('Nhập URL SSE trước.');
+      eventSource = new EventSource(config.webhook.streamUrl);
+      eventSource.onmessage = (ev) => {
+        try {
+          const data = JSON.parse(ev.data);
+          addTransfer({
+            bank: data.bank || 'Webhook',
+            amount: Number(data.amount || 0),
+            content: String(data.content || ''),
+          });
+        } catch {}
+      };
+      alert('Đã kết nối stream nhận CK.');
+    }
+
+    function playBeep() {
+      if (!config.alertSound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 220);
+      } catch {}
+    }
+
+    function toggleAlertSound() {
+      config.alertSound = !config.alertSound;
+      saveConfig(false);
+      fillTextInputs();
+    }
+
+    function addTransfer({ bank, amount, content }) {
+      const kw = (config.webhook.keyword || 'NAVIP').toUpperCase();
+      const matched = content.toUpperCase().includes(kw);
+      const tx = {
+        id: 'TX_' + Date.now(),
+        time: new Date().toLocaleTimeString('vi-VN'),
+        bank: bank || 'VietQR',
+        amount: Number(amount) || 0,
+        content: content || '',
+        status: matched ? 'MATCHED' : 'PENDING',
+      };
+      transactions.unshift(tx);
+      localStorage.setItem(TX_KEY, JSON.stringify(transactions));
+      if (bc) bc.postMessage({ type: 'BANK_ALERT', payload: tx });
+      playBeep();
+      renderTx();
+    }
+
+    function simulateTransfer(content, amount, bank) {
+      addTransfer({ bank, amount, content });
+    }
+
+    function submitSimulatedTransfer() {
+      const bank = document.getElementById('sim-bank').value.trim() || 'VietQR';
+      const amount = Number(document.getElementById('sim-amount').value || 0);
+      const content = document.getElementById('sim-content').value.trim() || 'NAVIP TEST';
+      addTransfer({ bank, amount, content });
+    }
+
+    function markTxStatus(id, status) {
+      const item = transactions.find(t => t.id === id);
+      if (item) item.status = status;
+      localStorage.setItem(TX_KEY, JSON.stringify(transactions));
+      renderTx();
+    }
+
+    function clearTransfers() {
+      transactions = [];
+      localStorage.setItem(TX_KEY, '[]');
+      renderTx();
+    }
+
+    function renderTx() {
+      const tbody = document.getElementById('tx-tbody');
+      const total = transactions.reduce((s, t) => s + (t.status === 'MATCHED' ? Number(t.amount || 0) : 0), 0);
+      const matched = transactions.filter(t => t.status === 'MATCHED').length;
+      const pending = transactions.filter(t => t.status === 'PENDING').length;
+
+      document.getElementById('stat-total').textContent = total.toLocaleString('vi-VN') + 'đ';
+      document.getElementById('stat-matched').textContent = matched;
+      document.getElementById('stat-pending').textContent = pending;
+
+      if (!transactions.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-[var(--muted)]">Chưa có thông báo chuyển khoản nào.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = transactions.map(t => `
+        <tr>
+          <td class="p-2">${t.time}</td>
+          <td class="p-2">${t.bank}</td>
+          <td class="p-2 text-right">${Number(t.amount).toLocaleString('vi-VN')}đ</td>
+          <td class="p-2">${t.content}</td>
+          <td class="p-2 text-center">${t.status === 'MATCHED' ? '✅ Khớp mã' : '⏳ Chờ duyệt'}</td>
+          <td class="p-2 text-center space-x-1">
+            <button onclick="markTxStatus('${t.id}','MATCHED')" class="neo-btn px-2 py-0.5 rounded bg-[var(--mint)]">Duyệt</button>
+            <button onclick="markTxStatus('${t.id}','PENDING')" class="neo-btn px-2 py-0.5 rounded bg-white">Chờ</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportConfig() {
+      const blob = new Blob([JSON.stringify({ config, transactions }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'navip-config.json';
+      a.click();
+    }
+
+    function importConfig(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.config) config = { ...DEFAULT_CONFIG, ...parsed.config };
+          if (Array.isArray(parsed.transactions)) transactions = parsed.transactions;
+          saveConfig(true);
+          localStorage.setItem(TX_KEY, JSON.stringify(transactions));
+          renderToggles();
+          fillTextInputs();
+          renderTx();
+          alert('Đã nhập cấu hình thành công!');
+        } catch { alert('File JSON không hợp lệ.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultConfig() {
+      config = structuredClone(DEFAULT_CONFIG);
+      saveConfig(true);
+      renderToggles();
+      fillTextInputs();
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data?.type === 'CHILD_BILL_UPLOADED') {
+          document.getElementById('sync-status').textContent = '📩 Web Con vừa tải bill lúc ' + new Date().toLocaleTimeString('vi-VN');
+        }
+      };
+    }
+
+    renderToggles();
+    fillTextInputs();
+    renderTx();
+    pushConfigToChild();
+  </script>
+</body>
+</html>
