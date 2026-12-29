@@ -399,8 +399,7 @@
                 <h3 class="font-display font-bold text-sm">QR &amp; Thông tin CK</h3>
                 <div class="flex gap-1.5 text-[11px] font-bold">
                   <button type="button" onclick="toggleQr()" class="neo-btn px-2.5 py-1 rounded-xl bg-[var(--soft)]">Hiện/Ẩn</button>
-                  <label class="neo-btn cursor-pointer px-2.5 py-1 rounded-xl bg-[var(--mint)]">
-                    Đổi QR
+                  <label class="neo-btn cursor-pointer px-2.5 py-1 rounded-xl bg-[var(--mint)]"
                     <input type="file" accept="image/*" class="hidden" onchange="uploadSlotImage(event, 'qr')" />
                   </label>
                   <button type="button" onclick="resetSlotImage('qr')" class="neo-btn px-2 py-1 rounded-xl bg-[var(--card)]" title="Khôi phục QR">↺</button>
@@ -410,15 +409,14 @@
                 <img id="qr-img" src="https://img.vietqr.io/image/MB-0987654321-compact2.png?addInfo=NAVIP" alt="QR Chuyển khoản" class="max-h-full object-contain rounded-xl" />
               </div>
               <div class="rounded-2xl border border-[var(--ink)] bg-[var(--panel)] p-3 text-xs font-bold space-y-1">
-                <div>Ngân hàng: <span id="bank-name">MB Bank</span></div>
+                <div>Ngân hàng: <span id="bank-name">MOMO</span></div>
                 <div class="flex items-center justify-between">
-                  <span>STK: <span id="bank-acc" class="font-mono text-[#D6336C]">0987654321</span></span>
+                  <span>STK: <span id="bank-acc" class="font-mono text-[#D6336C]">0388875051</span></span>
                   <button type="button" onclick="copyText(document.getElementById('bank-acc').textContent)" class="px-2 py-0.5 rounded bg-[var(--soft)] border border-[var(--ink)] text-[10px]">Copy</button>
                 </div>
-                <div>Chủ TK: <span id="bank-owner">NAVIP SHOP</span></div>
+                <div>Chủ TK: <span id="bank-owner">NGUYEN TRUONG BAO NGA</span></div>
               </div>
               <button type="button" onclick="openBankModal()" class="neo-btn w-full py-2 rounded-full bg-[var(--soft)] text-xs font-bold">
-                Chỉnh thông tin CK &amp; Fanpage
               </button>
             </div>
 
