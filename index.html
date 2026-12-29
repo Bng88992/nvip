@@ -1,2227 +1,1187 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAVIP.COM • ALL GÓI 1 THIẾT BỊ • MASCOT THỎ HỒNG</title>
-    <!-- Tải Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải Font Fredoka & Quicksand (Nét chữ tròn trịa đáng yêu giống mẫu) -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Tải Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Quicksand', 'sans-serif'],
-                        display: ['Fredoka', 'sans-serif'],
-                    },
-                    colors: {
-                        ink: '#4A3531',
-                        inkLight: '#856268',
-                        pinkMain: '#FF9EBB',
-                        pinkSoft: '#FFE3EC',
-                        pinkBadge: '#FF759F',
-                        pinkDeep: '#FFB3C6',
-                        mintSoft: '#FFEBF2',
-                        mintMain: '#FFC2D4',
-                        butterBg: '#FFF7FA',
-                        creamButter: '#FFEFF5',
-                        yellowSticker: '#FFE66D'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Nền caro hồng pastel dâu sữa ngọt ngào (Chế độ Sáng) */
-        body {
-            background-color: #FFF0F5;
-            background-image: 
-                linear-gradient(90deg, rgba(255, 194, 212, 0.38) 50%, rgba(255, 235, 242, 0.45) 50%),
-                linear-gradient(rgba(255, 194, 212, 0.38) 50%, rgba(255, 235, 242, 0.45) 50%);
-            background-size: 32px 32px;
-            color: #4A3531;
-            scroll-behavior: smooth;
-            transition: background-color 0.5s ease, color 0.5s ease;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVIP.COM • Bảng Giá & Quản Lý Tài Khoản (Bản Đầy Đủ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            ink: 'var(--ink)',
+            muted: 'var(--muted)',
+            shell: 'var(--shell)',
+            panel: 'var(--panel)',
+            card: 'var(--card)',
+            accent: 'var(--accent)',
+            accentSoft: 'var(--accent-soft)',
+            mint: 'var(--mint)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #FFF0F5;
+      --grid: rgba(255, 166, 196, 0.28);
+      --shell: #FFC2D4;
+      --panel: #FFF9FB;
+      --card: #FFFFFF;
+      --soft: #FFE4EC;
+      --mint: #FFEBF2;
+      --accent: #FF8FB1;
+      --accent-soft: #FFD6E5;
+      --badge: #FF6F9C;
+      --ink: #4A3531;
+      --muted: #856268;
+      --shadow: #4A3531;
+    }
 
-        /* Chế độ Tối Mộng Mơ (Pastel Night Mode) */
-        body.dark-kawaii {
-            background-color: #1F1528;
-            background-image: 
-                linear-gradient(90deg, rgba(255, 143, 177, 0.08) 50%, rgba(167, 139, 250, 0.06) 50%),
-                linear-gradient(rgba(255, 143, 177, 0.08) 50%, rgba(167, 139, 250, 0.06) 50%);
-            color: #FCE7F3;
-        }
-        body.dark-kawaii .main-shell-outer {
-            background-color: #3B234A !important;
-            border-color: #FF8FB1 !important;
-            box-shadow: 0 5px 0px #FF8FB1 !important;
-        }
-        body.dark-kawaii .main-shell-inner {
-            background-color: #271934 !important;
-            border-color: #FF8FB1 !important;
-        }
-        body.dark-kawaii .bg-white,
-        body.dark-kawaii .bg-\[\#FFFDF5\],
-        body.dark-kawaii .bg-\[\#FFFDF9\],
-        body.dark-kawaii .bg-\[\#FFF5F8\] {
-            background-color: #332042 !important;
-            color: #FCE7F3 !important;
-        }
-        body.dark-kawaii .bg-pinkSoft,
-        body.dark-kawaii .bg-pinkSoft\/40,
-        body.dark-kawaii .bg-pinkSoft\/50,
-        body.dark-kawaii .bg-pinkSoft\/70,
-        body.dark-kawaii .bg-\[\#FFEBF2\] {
-            background-color: #462958 !important;
-            color: #FCE7F3 !important;
-        }
-        body.dark-kawaii .bg-mintSoft,
-        body.dark-kawaii .bg-mintSoft\/50,
-        body.dark-kawaii .bg-mintSoft\/70 {
-            background-color: #3D2852 !important;
-            color: #FCE7F3 !important;
-        }
-        body.dark-kawaii .text-ink {
-            color: #FCE7F3 !important;
-        }
-        body.dark-kawaii .text-inkLight {
-            color: #D8B4FE !important;
-        }
-        body.dark-kawaii .line-border,
-        body.dark-kawaii .border-ink {
-            border-color: #FF8FB1 !important;
-        }
-        body.dark-kawaii .line-shadow {
-            border-color: #FF8FB1 !important;
-            box-shadow: 0 4px 0px #FF8FB1 !important;
-        }
-        body.dark-kawaii .line-shadow-sm {
-            border-color: #FF8FB1 !important;
-            box-shadow: 0 2.5px 0px #FF8FB1 !important;
-        }
-        body.dark-kawaii .bg-pinkMain,
-        body.dark-kawaii .bg-mintMain {
-            color: #3B182F !important;
-        }
+    body.theme-night {
+      --bg: #1B1324;
+      --grid: rgba(255, 143, 177, 0.08);
+      --shell: #3E244D;
+      --panel: #251833;
+      --card: #322044;
+      --soft: #45295C;
+      --mint: #3B254F;
+      --accent: #FF8FB1;
+      --accent-soft: #5A336E;
+      --badge: #FF73A1;
+      --ink: #FCE7F3;
+      --muted: #D8B4FE;
+      --shadow: #FF8FB1;
+    }
 
-        /* Hiệu ứng vệt sáng lấp lánh chạy ngang (Shimmer Light Sweep) */
-        .shimmer-light {
-            position: relative;
-            overflow: hidden;
-        }
-        .shimmer-light::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(
-                115deg,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.55) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: skewX(-20deg);
-            animation: shimmerSweep 4.2s infinite ease-in-out;
-            pointer-events: none;
-            z-index: 5;
-        }
-        @keyframes shimmerSweep {
-            0% { left: -120%; }
-            45%, 100% { left: 160%; }
-        }
+    body.theme-butter {
+      --bg: #FFF9E6;
+      --grid: rgba(255, 209, 102, 0.25);
+      --shell: #FFE29A;
+      --panel: #FFFDF5;
+      --card: #FFFFFF;
+      --soft: #FFF1C2;
+      --mint: #FFF6D6;
+      --accent: #F4A261;
+      --accent-soft: #FFE8B3;
+      --badge: #E76F51;
+      --ink: #4A3520;
+      --muted: #8A6D46;
+      --shadow: #4A3520;
+    }
 
-        /* Hiệu ứng hào quang sáng tối nhịp thở (Glow Pulse) */
-        @keyframes auraPulse {
-            0%, 100% { box-shadow: 0 0 12px rgba(255, 143, 177, 0.35), 0 4px 0px #4A3531; }
-            50% { box-shadow: 0 0 26px rgba(255, 117, 159, 0.75), 0 4px 0px #4A3531; }
-        }
-        .glow-pulse {
-            animation: auraPulse 3s infinite ease-in-out;
-        }
+    * { box-sizing: border-box; }
 
-        /* Đom đóm ánh sáng bay lơ lửng */
-        @keyframes twinkleOrb {
-            0%, 100% { opacity: 0.25; transform: scale(0.85) translateY(0); }
-            50% { opacity: 1; transform: scale(1.2) translateY(-8px); }
-        }
-        .twinkle-orb {
-            animation: twinkleOrb 3.2s infinite ease-in-out;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(90deg, var(--grid) 50%, transparent 50%),
+        linear-gradient(var(--grid) 50%, transparent 50%);
+      background-size: 28px 28px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-        /* Viền nét vẽ nâu mềm mại đặc trưng */
-        .line-border {
-            border: 2px solid #4A3531;
-        }
-        .line-shadow {
-            border: 2px solid #4A3531;
-            box-shadow: 0 4px 0px #4A3531;
-        }
-        .line-shadow-sm {
-            border: 1.5px solid #4A3531;
-            box-shadow: 0 2.5px 0px #4A3531;
-        }
+    .neo-card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--shadow);
+    }
 
-        /* Chữ logo NAVIP hiệu ứng mây bồng bềnh viền nâu */
-        .navip-logo-text {
-            font-family: 'Fredoka', sans-serif;
-            font-weight: 700;
-            -webkit-text-stroke: 2px #4A3531;
-            text-shadow: 0 3.5px 0 #4A3531;
-        }
+    .neo-btn {
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 2px 0 var(--shadow);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .neo-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--shadow);
+    }
 
-        /* Miếng dán băng keo góc trên bên phải mỗi thẻ */
-        .corner-tape {
-            position: relative;
-        }
-        .corner-tape::after {
-            content: "♡";
-            font-size: 9px;
-            line-height: 11px;
-            text-align: center;
-            color: #4A3531;
-            position: absolute;
-            top: -7px;
-            right: 18px;
-            width: 48px;
-            height: 13px;
-            background: linear-gradient(90deg, #FFC2D4 0%, #FFE5EC 50%, #FFB3C6 100%);
-            border: 1.5px solid #4A3531;
-            border-radius: 4px;
-            transform: rotate(2deg);
-            pointer-events: none;
-        }
+    .logo-text {
+      font-family: 'Fredoka', sans-serif;
+      -webkit-text-stroke: 2px var(--ink);
+      text-shadow: 0 3px 0 var(--shadow);
+    }
 
-        /* Hiệu ứng sticker bồng bềnh */
-        @keyframes floatCute {
-            0%, 100% { transform: translateY(0px) rotate(-4deg); }
-            50% { transform: translateY(-4px) rotate(4deg); }
-        }
-        .cute-float {
-            animation: floatCute 3s ease-in-out infinite;
-        }
-        .cute-float-delay {
-            animation: floatCute 3.4s ease-in-out 1s infinite;
-        }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Nút bấm tương tác nảy nhẹ */
-        .btn-press {
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-        }
-        .btn-press:active {
-            transform: translateY(2px);
-            box-shadow: 0 0px 0px #4A3531 !important;
-        }
-
-        /* Hiệu ứng chữ chạy ngang (Marquee) */
-        @keyframes marqueeRun {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marqueeRun 22s linear infinite;
-        }
-        .marquee-track:hover {
-            animation-play-state: paused;
-        }
-
-        /* Ẩn thanh cuộn */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeMove 24s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+  </style>
 </head>
-<body class="py-3 px-2 sm:py-6 sm:px-4 min-h-screen flex flex-col items-center relative overflow-x-hidden">
-    <audio id="bgm-audio" loop preload="none"></audio>
-    <div id="yt-bgm-player" class="hidden"></div>
+<body class="px-2.5 py-4 sm:px-5">
+  <!-- Audio phát nhạc trực tiếp (ổn định nhất trên iOS/Safari & GitHub Pages) -->
+  <audio id="bgm-audio" loop playsinline preload="auto"></audio>
+  <!-- Player YouTube dự phòng: KHÔNG dùng display:none để tránh bị trình duyệt chặn -->
+  <div id="yt-bgm-host" class="w-px h-px opacity-0 pointer-events-none overflow-hidden fixed bottom-0 left-0"></div>
 
-    <!-- Hạt ánh sáng lung linh chuyển động nền -->
-    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <span class="twinkle-orb absolute top-14 left-[8%] text-pink-400 text-lg">✦</span>
-        <span class="twinkle-orb absolute top-36 right-[10%] text-amber-300 text-xl" style="animation-delay: 0.8s;">✨</span>
-        <span class="twinkle-orb absolute bottom-28 left-[12%] text-pink-300 text-base" style="animation-delay: 1.5s;">🩷</span>
-        <span class="twinkle-orb absolute bottom-16 right-[14%] text-purple-300 text-lg" style="animation-delay: 2.1s;">✦</span>
-    </div>
+  <div class="max-w-3xl mx-auto space-y-3">
+    <!-- Thanh trạng thái & nhạc nền -->
+    <header class="neo-card rounded-full px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 bg-[var(--accent-soft)]">
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="flex items-center gap-1">
+          <i class="w-2.5 h-2.5 rounded-full bg-[#FF6F9C] border border-[var(--ink)] inline-block"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-[#FFE66D] border border-[var(--ink)] inline-block"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-[#A8E6CF] border border-[var(--ink)] inline-block"></i>
+        </span>
+        <span>NAVIP.COM • 1 thiết bị</span>
+      </div>
 
-    <!-- =================================================================== -->
-    <!-- THANH TRÌNH DUYỆT GIẢ LẬP TRÊN CÙNG (comms: OPEN • NAVIP.com)       -->
-    <!-- =================================================================== -->
-    <div class="w-full max-w-3xl mb-4 relative z-10">
-        <div class="shimmer-light bg-gradient-to-r from-[#FFD6E5] via-[#FFF5F8] to-[#FFD6E5] line-shadow rounded-full px-3.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center space-x-2">
-                <!-- 3 chấm tròn hồng dâu - hồng phấn - kem hồng -->
-                <div class="flex items-center space-x-1">
-                    <span class="w-3 h-3 rounded-full bg-[#FF759F] border border-ink"></span>
-                    <span class="w-3 h-3 rounded-full bg-[#FFB3C6] border border-ink"></span>
-                    <span class="w-3 h-3 rounded-full bg-[#FFE66D] border border-ink"></span>
-                </div>
-                <!-- Viên thuốc địa chỉ -->
-                <div class="px-3 py-0.5 rounded-full bg-white border border-ink text-[11px] sm:text-xs font-bold">
-                    🌸 comms: <span class="text-pink-600">OPEN</span> • NAVIP.com 🎀
-                </div>
-            </div>
-            <div class="flex items-center space-x-1.5">
-                <button type="button" onclick="toggleMusicPlay()" id="music-toggle-btn" class="btn-press px-2.5 py-0.5 rounded-full bg-mintSoft border border-ink text-[11px] font-bold text-ink">
-                    🎵 Nhạc: Tắt
-                </button>
-                <button type="button" onclick="toggleMusicPanel()" class="btn-press px-2 py-0.5 rounded-full bg-white border border-ink text-[11px] font-bold text-ink" title="Cài nhạc nền">
-                    ⚙️
-                </button>
-                <button type="button" onclick="toggleThemeMode()" id="theme-toggle-btn" class="btn-press px-2.5 py-0.5 rounded-full bg-[#FFE66D] border border-ink text-[11px] font-bold text-ink" title="Chuyển chế độ Sáng / Tối">
-                    ☀️ Sáng
-                </button>
-                <a id="top-fb-link" href="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn-press px-3 py-0.5 rounded-full bg-pinkMain border border-ink text-[11px] sm:text-xs font-bold hover:bg-pinkSoft">
-                    💌 Fanpage FB
-                </a>
-            </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+        <button type="button" id="music-btn" onclick="toggleMusic()" class="neo-btn px-2.5 py-1 rounded-full bg-[var(--card)]">
+          🎵 Nhạc: Tắt
+        </button>
+        <button type="button" onclick="toggleMusicDrawer()" class="neo-btn px-2.5 py-1 rounded-full bg-[var(--soft)]" title="Cài nhạc nền">
+          ⚙️
+        </button>
+        <select id="theme-select" onchange="setTheme(this.value)" class="neo-btn px-2.5 py-1 rounded-full bg-[#FFE66D] text-[#4A3531] outline-none cursor-pointer">
+          <option value="rose">☀️ Hồng dâu</option>
+          <option value="butter">🧈 Kem bơ</option>
+          <option value="night">🌙 Tối mộng mơ</option>
+        </select>
+        <a id="header-fb-link" href="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="neo-btn px-3 py-1 rounded-full bg-[var(--accent)] text-[#2D1820]">
+          💌 Fanpage
+        </a>
+      </div>
+    </header>
+
+    <!-- Panel cấu hình nhạc nền -->
+    <section id="music-drawer" class="hidden neo-card rounded-2xl p-3.5 space-y-2.5 text-xs font-bold">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span>Nhạc nền (ưu tiên file MP3 trong repo / máy để tránh chặn YouTube)</span>
+        <div class="flex items-center gap-1.5">
+          <label class="neo-btn cursor-pointer px-3 py-1 rounded-full bg-[var(--soft)]">
+            📁 Chọn file nhạc
+            <input type="file" accept="audio/*" class="hidden" onchange="pickLocalAudio(event)" />
+          </label>
+          <button type="button" onclick="useDefaultAudio()" class="neo-btn px-2.5 py-1 rounded-full bg-[var(--card)]">Mặc định</button>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input id="music-url-input" type="url" placeholder="Dán link .mp3/.m4a hoặc link YouTube" class="flex-1 px-3 py-1.5 rounded-full border border-[var(--ink)] bg-[var(--panel)] outline-none" />
+        <button type="button" onclick="applyMusicInput()" class="neo-btn px-3.5 py-1.5 rounded-full bg-[var(--accent)] text-[#2D1820]">Phát</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Âm lượng</span>
+        <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.35" oninput="setAudioVolume(this.value)" class="flex-1" />
+        <span id="music-source-label" class="text-[var(--muted)] truncate max-w-[190px]">./bgm.mp3</span>
+      </div>
+      <p id="music-help" class="text-[11px] text-[var(--muted)]">
+        Mẹo: Đặt file <code>bgm.mp3</code> cạnh <code>index.html</code> trên GitHub Pages để bấm 1 lần là phát ngay.
+      </p>
+    </section>
+
+    <!-- Khung chính -->
+    <main class="rounded-[2rem] p-2 sm:p-2.5 border-2 border-[var(--ink)] bg-[var(--shell)] shadow-[0_5px_0_var(--shadow)]">
+      <div class="rounded-[1.6rem] p-3 sm:p-5 border-2 border-[var(--ink)] bg-[var(--panel)] space-y-4">
+        <!-- Banner -->
+        <section id="banner-box" class="neo-card rounded-3xl p-4 sm:p-5 text-center relative overflow-hidden bg-gradient-to-br from-[var(--accent-soft)] via-[var(--panel)] to-[var(--soft)]">
+          <div class="absolute top-2.5 right-2.5 flex gap-1.5">
+            <label class="neo-btn cursor-pointer px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[10px] font-bold">
+              🖼️ Đổi nền
+              <input type="file" accept="image/*" class="hidden" onchange="uploadSlotImage(event, 'banner')" />
+            </label>
+            <button type="button" onclick="resetSlotImage('banner')" class="neo-btn px-2 py-0.5 rounded-full bg-[var(--soft)] text-[10px] font-bold" title="Khôi phục nền">↺</button>
+          </div>
+          <div class="logo-text text-4xl sm:text-5xl tracking-wider text-[var(--accent)]">NAVIP</div>
+          <div class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--card)] border border-[var(--ink)] text-[11px] font-bold">
+            <span>🐰</span>
+            <span>NAVIP.COM • BẢNG GIÁ &amp; QUẢN LÝ</span>
+          </div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="rounded-full border border-[var(--ink)] bg-[var(--mint)] py-1.5 px-3 overflow-hidden text-[11px] font-bold">
+          <div class="marquee-track gap-6">
+            <span>🌸 Bấm vào app để xem bảng giá chi tiết</span>
+            <span>•</span>
+            <span>✨ WINK &amp; XINGTU tách riêng VIP / SVIP</span>
+            <span>•</span>
+            <span>📱 Mặc định 1 thiết bị • Không đổi máy / VPN / DNS</span>
+            <span>•</span>
+            <span>💌 Chuyển khoản xong mở Fanpage nhận acc</span>
+            <span>•</span>
+            <span>🌸 Bấm vào app để xem bảng giá chi tiết</span>
+            <span>•</span>
+            <span>✨ WINK &amp; XINGTU tách riêng VIP / SVIP</span>
+            <span>•</span>
+            <span>📱 Mặc định 1 thiết bị • Không đổi máy / VPN / DNS</span>
+            <span>•</span>
+            <span>💌 Chuyển khoản xong mở Fanpage nhận acc</span>
+          </div>
         </div>
 
-        <div id="music-panel" class="hidden mt-2 bg-white line-shadow-sm rounded-2xl p-3 text-xs font-bold space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <span>🎶 Nhạc nền NAVIP (YouTube, MP3 hoặc file từ máy)</span>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="resetDefaultMusic()" class="btn-press px-2.5 py-1 rounded-full bg-pinkSoft border border-ink text-[11px]">Mặc định</button>
-                    <label class="btn-press cursor-pointer px-3 py-1 rounded-full bg-mintMain border border-ink text-[11px]">
-                        📁 Chọn nhạc từ máy
-                        <input type="file" accept="audio/*" class="hidden" onchange="handleMusicFile(event)">
-                    </label>
+        <!-- 8 Tab điều hướng -->
+        <nav class="neo-card rounded-full p-1.5 overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1 min-w-max text-[11px] sm:text-xs font-bold">
+            <button type="button" data-nav="xinh-dep" onclick="openTab('xinh-dep')" class="nav-btn px-3 py-1.5 rounded-full bg-[var(--accent)] border border-[var(--ink)]">XINH ĐẸP</button>
+            <button type="button" data-nav="chinh-sua" onclick="openTab('chinh-sua')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">✂️ CHỈNH SỬA</button>
+            <button type="button" data-nav="hoc-tap" onclick="openTab('hoc-tap')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">📖 HỌC TẬP</button>
+            <button type="button" data-nav="quyen-loi" onclick="openTab('quyen-loi')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">QUYỀN LỢI</button>
+            <button type="button" data-nav="luu-y" onclick="openTab('luu-y')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">🐰 LƯU Ý</button>
+            <button type="button" data-nav="fb-bill" onclick="openTab('fb-bill')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">📷 FB • BILL</button>
+            <button type="button" data-nav="chuyen-khoan" onclick="openTab('chuyen-khoan')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">💳 CHUYỂN KHOẢN</button>
+            <button type="button" data-nav="bao-cao" onclick="openTab('bao-cao')" class="nav-btn px-3 py-1.5 rounded-full hover:bg-[var(--soft)]">📊 BÁO CÁO</button>
+          </div>
+        </nav>
+
+        <!-- VIEW 1: CATALOG -->
+        <section id="view-menu" class="space-y-5">
+          <div class="neo-card rounded-2xl p-3 space-y-2.5">
+            <div class="flex gap-2">
+              <input id="search-box" type="text" oninput="renderApps()" placeholder="🔍 Tìm app hoặc gói (VD: Wink, Meitu, SVIP, Canva...)" class="flex-1 px-3.5 py-1.5 rounded-full border border-[var(--ink)] bg-[var(--panel)] text-xs font-bold outline-none" />
+              <button type="button" onclick="resetFilters()" class="neo-btn px-3.5 py-1.5 rounded-full bg-[var(--soft)] text-xs font-bold">Xóa lọc</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <button type="button" data-tag="ALL" onclick="setTag('ALL')" class="tag-btn px-3 py-0.5 rounded-full border border-[var(--ink)] bg-[var(--accent)]">Tất cả</button>
+              <button type="button" data-tag="SVIP" onclick="setTag('SVIP')" class="tag-btn px-3 py-0.5 rounded-full border border-[var(--ink)] bg-[var(--card)]">👑 Có SVIP</button>
+              <button type="button" data-tag="PRIVATE" onclick="setTag('PRIVATE')" class="tag-btn px-3 py-0.5 rounded-full border border-[var(--ink)] bg-[var(--card)]">🐰 Dùng riêng</button>
+              <button type="button" data-tag="CHINH_CHU" onclick="setTag('CHINH_CHU')" class="tag-btn px-3 py-0.5 rounded-full border border-[var(--ink)] bg-[var(--card)]">💌 Chính chủ</button>
+            </div>
+          </div>
+
+          <div id="cat-xinh-dep" class="space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <img id="mascot-img" src="" alt="Mascot" class="hidden w-7 h-7 rounded-full border border-[var(--ink)] object-cover bg-[var(--soft)]" />
+                <h2 class="font-display font-bold text-base">🍓 XINH ĐẸP</h2>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label class="neo-btn cursor-pointer px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[10px] font-bold">
+                  <span id="mascot-badge">🐰 Đổi mascot</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadSlotImage(event, 'mascot')" />
+                </label>
+                <button type="button" onclick="resetSlotImage('mascot')" class="neo-btn px-2 py-0.5 rounded-full bg-[var(--soft)] text-[10px] font-bold" title="Khôi phục mascot">↺</button>
+              </div>
+            </div>
+            <div id="list-xinh-dep" class="space-y-2"></div>
+          </div>
+
+          <div id="cat-chinh-sua" class="space-y-2.5">
+            <h2 class="font-display font-bold text-base">✂️ CHỈNH SỬA</h2>
+            <div id="list-chinh-sua" class="space-y-2"></div>
+          </div>
+
+          <div id="cat-hoc-tap" class="space-y-2.5">
+            <h2 class="font-display font-bold text-base">📖 HỌC TẬP</h2>
+            <div id="list-hoc-tap" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: QUYỀN LỢI (ĐẦY ĐỦ) -->
+        <section id="view-quyen-loi" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-2.5 max-w-sm mx-auto font-display font-bold text-sm">
+            <button type="button" id="tab-wink" onclick="switchBenefit('wink')" class="neo-btn py-2 rounded-2xl bg-[var(--accent)]">WINK</button>
+            <button type="button" id="tab-meitu" onclick="switchBenefit('meitu')" class="neo-btn py-2 rounded-2xl bg-[var(--soft)]">MEITU</button>
+          </div>
+
+          <div id="benefit-wink" class="neo-card rounded-3xl p-4 overflow-x-auto">
+            <h3 class="font-display font-bold text-base text-center mb-3">So sánh quyền lợi WINK</h3>
+            <table class="w-full text-[11px] sm:text-xs font-bold border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--ink)] bg-[var(--soft)]">
+                  <th class="p-2 text-left">Quyền lợi</th>
+                  <th class="p-2">Cutie</th>
+                  <th class="p-2">VIP</th>
+                  <th class="p-2">VIP+ (SVIP)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--ink)]/20 text-center">
+                <tr><td class="p-2 text-left">Làm đẹp &amp; chỉnh sửa</td><td class="p-2 text-[var(--muted)]">Cơ bản</td><td class="p-2">VIP</td><td class="p-2">Tất cả tính năng</td></tr>
+                <tr><td class="p-2 text-left">Tài nguyên</td><td class="p-2">50+</td><td class="p-2">5000+</td><td class="p-2">Không giới hạn</td></tr>
+                <tr><td class="p-2 text-left">Nền tảng</td><td class="p-2">—</td><td class="p-2">Mobile / Tablet</td><td class="p-2">PC / Mobile / Tablet</td></tr>
+                <tr><td class="p-2 text-left">Cloud</td><td class="p-2">512MB</td><td class="p-2">512MB</td><td class="p-2">128GB</td></tr>
+                <tr><td class="p-2 text-left">Hạn mức 1 clip</td><td class="p-2">—</td><td class="p-2">10 phút</td><td class="p-2">60 phút</td></tr>
+                <tr><td class="p-2 text-left">Xuất HD / Không watermark</td><td class="p-2 text-[var(--muted)]">Tùy gói</td><td class="p-2">Có</td><td class="p-2">Có (Full chất lượng)</td></tr>
+                <tr><td class="p-2 text-left">Tách nền / AI làm nét</td><td class="p-2">—</td><td class="p-2">Cơ bản</td><td class="p-2">AI nâng cao</td></tr>
+                <tr><td class="p-2 text-left">Đồng bộ dự án</td><td class="p-2">—</td><td class="p-2">Giới hạn</td><td class="p-2">Đa thiết bị</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="benefit-meitu" class="hidden neo-card rounded-3xl p-4 space-y-2 text-xs font-bold">
+            <h3 class="font-display font-bold text-base text-center mb-2">Quyền lợi MEITU SVIP (VIP+)</h3>
+            <div class="p-2.5 rounded-2xl bg-[var(--soft)] border border-[var(--ink)]">📱 Dùng đa nền tảng: Điện thoại / PC / Tablet (tùy gói chia sẻ hoặc dùng riêng 3 máy).</div>
+            <div class="p-2.5 rounded-2xl bg-[var(--soft)] border border-[var(--ink)]">🪄 AI chuyên sâu: AI Flash, AI Retouch nâng cao, xóa chi tiết thừa, tạo mẫu AI.</div>
+            <div class="p-2.5 rounded-2xl bg-[var(--soft)] border border-[var(--ink)]">👑 Full filter, hiệu ứng, khung ảnh &amp; tone màu Premium không quảng cáo.</div>
+            <div class="p-2.5 rounded-2xl bg-[var(--mint)] border border-[var(--ink)]">☁️ Hỗ trợ lưu trữ &amp; xuất ảnh độ phân giải cao nhanh hơn.</div>
+            <div class="p-2.5 rounded-2xl bg-[var(--panel)] border border-[var(--ink)]">🛡️ Lưu ý: Gói dùng chung tuân thủ quy định 1 thiết bị cố định để tránh bị khóa/văng.</div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: LƯU Ý (ĐẦY ĐỦ 5 MỤC) -->
+        <section id="view-luu-y" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-bold">
+            <div class="neo-card rounded-2xl p-4 bg-[var(--mint)]">
+              <h3 class="font-display font-bold text-sm mb-1.5">1. Quy định thiết bị</h3>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Mặc định dùng cho 1 thiết bị cố định.</li>
+                <li>Không tự ý đăng nhập thêm máy thứ 2 hoặc chia sẻ cho người khác.</li>
+              </ul>
+            </div>
+            <div class="neo-card rounded-2xl p-4 bg-[var(--soft)]">
+              <h3 class="font-display font-bold text-sm mb-1.5">2. Cấm</h3>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Đổi mật khẩu, email, SĐT hoặc thông tin tài khoản.</li>
+                <li>Reset máy, bật VPN/DNS, đổi vùng hoặc chuyển dữ liệu sang máy khác.</li>
+              </ul>
+            </div>
+            <div class="neo-card rounded-2xl p-4">
+              <h3 class="font-display font-bold text-sm mb-1.5">3. Khiếu nại &amp; bảo hành</h3>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Bị out/văng/mất gói báo shop ngay kèm ảnh chụp màn hình.</li>
+                <li>Sau 1 giờ từ khi đăng nhập không hỗ trợ lỗi quá thiết bị do khách tự đổi máy.</li>
+              </ul>
+            </div>
+            <div class="neo-card rounded-2xl p-4">
+              <h3 class="font-display font-bold text-sm mb-1.5">4. Chế tài &amp; giao dịch</h3>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>Vi phạm sẽ ngừng bảo hành &amp; thu hồi acc không hoàn tiền.</li>
+                <li>Gói order / nâng chính chủ sẽ báo trước thời gian xử lý.</li>
+              </ul>
+            </div>
+            <div class="neo-card rounded-2xl p-4 sm:col-span-2 bg-[var(--panel)]">
+              <h3 class="font-display font-bold text-sm mb-1.5">5. Quy trình nhận tài khoản nhanh</h3>
+              <p class="text-[var(--muted)]">
+                Chọn gói → Chuyển khoản đúng nội dung → Sang tab <strong>CHUYỂN KHOẢN</strong> điền thông tin &amp; đính kèm bill → Nhắn Fanpage kèm mã/nội dung đã copy để shop cấp acc.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: FB • BILL -->
+        <section id="view-fb-bill" class="hidden space-y-3">
+          <div class="neo-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="neo-btn cursor-pointer px-3.5 py-1.5 rounded-full bg-[var(--soft)]">
+                ⬆️ Tải ảnh bill
+                <input type="file" accept="image/*" multiple class="hidden" onchange="uploadBills(event)" />
+              </label>
+              <button type="button" onclick="clearBills()" class="neo-btn px-3 py-1.5 rounded-full bg-[var(--card)]">Xóa tất cả</button>
+              <span id="bill-count" class="px-3 py-1 rounded-full bg-[var(--mint)] border border-[var(--ink)]">0 ảnh</span>
+            </div>
+            <a id="bill-fb-link" href="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="neo-btn px-3.5 py-1.5 rounded-full bg-[var(--accent)] text-[#2D1820]">
+              Mở Facebook shop
+            </a>
+          </div>
+          <div id="bill-grid" oncontextmenu="return false;" class="neo-card rounded-3xl p-5 text-center text-xs font-bold text-[var(--muted)] select-none">
+            Chưa có ảnh bill nào được lưu trên trình duyệt này.
+          </div>
+        </section>
+
+        <!-- VIEW 5: CHUYỂN KHOẢN -->
+        <section id="view-chuyen-khoan" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="neo-card rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm">QR &amp; Thông tin CK</h3>
+                <div class="flex gap-1.5 text-[11px] font-bold">
+                  <button type="button" onclick="toggleQr()" class="neo-btn px-2.5 py-1 rounded-xl bg-[var(--soft)]">Hiện/Ẩn</button>
+                  <label class="neo-btn cursor-pointer px-2.5 py-1 rounded-xl bg-[var(--mint)]">
+                    Đổi QR
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadSlotImage(event, 'qr')" />
+                  </label>
+                  <button type="button" onclick="resetSlotImage('qr')" class="neo-btn px-2 py-1 rounded-xl bg-[var(--card)]" title="Khôi phục QR">↺</button>
                 </div>
+              </div>
+              <div id="qr-wrap" class="h-48 rounded-2xl border border-[var(--ink)] bg-[var(--panel)] flex items-center justify-center p-2 overflow-hidden">
+                <img id="qr-img" src="https://img.vietqr.io/image/MB-0987654321-compact2.png?addInfo=NAVIP" alt="QR Chuyển khoản" class="max-h-full object-contain rounded-xl" />
+              </div>
+              <div class="rounded-2xl border border-[var(--ink)] bg-[var(--panel)] p-3 text-xs font-bold space-y-1">
+                <div>Ngân hàng: <span id="bank-name">MB Bank</span></div>
+                <div class="flex items-center justify-between">
+                  <span>STK: <span id="bank-acc" class="font-mono text-[#D6336C]">0987654321</span></span>
+                  <button type="button" onclick="copyText(document.getElementById('bank-acc').textContent)" class="px-2 py-0.5 rounded bg-[var(--soft)] border border-[var(--ink)] text-[10px]">Copy</button>
+                </div>
+                <div>Chủ TK: <span id="bank-owner">NAVIP SHOP</span></div>
+              </div>
+              <button type="button" onclick="openBankModal()" class="neo-btn w-full py-2 rounded-full bg-[var(--soft)] text-xs font-bold">
+                Chỉnh thông tin CK &amp; Fanpage
+              </button>
+            </div>
+
+            <div class="neo-card rounded-3xl p-4 space-y-2.5">
+              <h3 class="font-display font-bold text-sm">Xác nhận đã chuyển khoản</h3>
+              <input id="ck-name" type="text" oninput="refreshPreview()" placeholder="Tên FB / Tên khách *" class="w-full px-3 py-2 rounded-full border border-[var(--ink)] bg-[var(--panel)] text-xs font-bold outline-none" />
+              <input id="ck-pkg" type="text" oninput="refreshPreview()" placeholder="Gói đã CK (VD: Wink SVIP) *" class="w-full px-3 py-2 rounded-full border border-[var(--ink)] bg-[var(--panel)] text-xs font-bold outline-none" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="ck-contact" type="text" oninput="refreshPreview()" placeholder="Zalo / Link FB nhận acc" class="px-3 py-2 rounded-full border border-[var(--ink)] bg-[var(--panel)] text-xs font-bold outline-none" />
+                <select id="ck-device" onchange="refreshPreview()" class="px-3 py-2 rounded-full border border-[var(--ink)] bg-[var(--panel)] text-xs font-bold outline-none">
+                  <option value="iOS">iOS</option>
+                  <option value="Android">Android</option>
+                  <option value="PC/Laptop">PC / Laptop</option>
+                </select>
+              </div>
+              <label class="neo-btn cursor-pointer block text-center py-2 px-3 rounded-full bg-[var(--mint)] text-xs font-bold">
+                <span id="bill-attach-label">📎 Đính kèm ảnh bill (tự nén)</span>
+                <input type="file" accept="image/*" class="hidden" onchange="attachBill(event)" />
+              </label>
+              <pre id="ck-preview" class="rounded-2xl border border-[var(--ink)] bg-[var(--panel)] p-3 text-[11px] font-bold whitespace-pre-wrap">Chào NAVIP.com, mình đã chuyển khoản:
+- Khách: (Chưa nhập)
+- Gói: (Chưa nhập)</pre>
+              <button type="button" id="ck-submit-btn" onclick="submitOrder()" class="neo-btn w-full py-2.5 rounded-2xl bg-[var(--accent)] font-display font-bold text-sm text-[#2D1820]">
+                Gửi Webhook + Copy &amp; Mở FB 🚀
+              </button>
+            </div>
+          </div>
+
+          <div class="neo-card rounded-2xl p-3.5 text-xs font-bold space-y-2">
+            <div class="flex items-center justify-between">
+              <span>🔒 Lịch sử CK trên máy (đã che thông tin nhạy cảm)</span>
+              <button type="button" onclick="clearOrders()" class="underline text-[var(--muted)]">Xóa</button>
+            </div>
+            <div id="order-history" class="text-[var(--muted)]">Chưa có đơn nào.</div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: BÁO CÁO + BÁO LỖI -->
+        <section id="view-bao-cao" class="hidden space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-bold">
+            <div class="neo-card rounded-2xl p-3"><div class="text-[10px] text-[var(--muted)]">Mở đặt</div><div id="st-open" class="font-display text-xl">0</div></div>
+            <div class="neo-card rounded-2xl p-3"><div class="text-[10px] text-[var(--muted)]">Copy FB</div><div id="st-copy" class="font-display text-xl">0</div></div>
+            <div class="neo-card rounded-2xl p-3"><div class="text-[10px] text-[var(--muted)]">Xem QR</div><div id="st-qr" class="font-display text-xl">0</div></div>
+            <div class="neo-card rounded-2xl p-3"><div class="text-[10px] text-[var(--muted)]">Xác nhận CK</div><div id="st-ck" class="font-display text-xl">0</div></div>
+            <div class="neo-card rounded-2xl p-3 col-span-2 sm:col-span-1 bg-[var(--soft)]"><div class="text-[10px]">Hoàn thành</div><div id="st-done" class="font-display text-xl">0</div></div>
+          </div>
+
+          <div class="neo-card rounded-3xl p-4 space-y-3 text-xs font-bold">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportCSV()" class="neo-btn px-3 py-1.5 rounded-full bg-[var(--mint)]">Xuất .CSV</button>
+              <button type="button" onclick="exportJSON()" class="neo-btn px-3 py-1.5 rounded-full bg-[var(--soft)]">Xuất .JSON</button>
+              <button type="button" onclick="resetLogs()" class="neo-btn px-3 py-1.5 rounded-full bg-[var(--card)]">Xóa log</button>
             </div>
             <div class="flex gap-2">
-                <input id="music-url-input" type="url" placeholder="Dán link YouTube hoặc .mp3 / .ogg" class="flex-1 px-3 py-1.5 rounded-full border border-ink bg-[#FFFDF9] text-[11px] outline-none">
-                <button type="button" onclick="applyMusicUrl()" class="btn-press px-3.5 py-1.5 rounded-full bg-pinkMain border border-ink text-[11px]">Áp dụng</button>
+              <input id="webhook-input" type="url" class="flex-1 px-3 py-1.5 rounded-full border border-[var(--ink)] bg-[var(--panel)] font-mono text-[11px] outline-none" />
+              <button type="button" onclick="saveWebhook()" class="neo-btn px-3.5 py-1.5 rounded-full bg-[var(--accent)] text-[#2D1820]">Lưu</button>
             </div>
-            <div class="flex items-center gap-3 text-[11px]">
-                <span>Âm lượng:</span>
-                <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.45" oninput="setMusicVolume(this.value)" class="flex-1">
-                <span id="music-name-label" class="text-inkLight truncate max-w-[180px]">YouTube: akgZBfXeNGQ</span>
+            <div id="log-list" class="max-h-40 overflow-y-auto text-[11px] text-[var(--muted)] space-y-1">Chưa có log.</div>
+          </div>
+
+          <!-- Form gửi báo lỗi riêng -->
+          <div class="neo-card rounded-3xl p-4 space-y-2.5 text-xs font-bold">
+            <h3 class="font-display font-bold text-sm">🛠️ Gửi báo lỗi / khiếu nại tài khoản</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="err-name" type="text" placeholder="Tên FB / Tên khách" class="px-3 py-1.5 rounded-full border border-[var(--ink)] bg-[var(--panel)] outline-none" />
+              <input id="err-pkg" type="text" placeholder="App / Gói gặp lỗi" class="px-3 py-1.5 rounded-full border border-[var(--ink)] bg-[var(--panel)] outline-none" />
             </div>
-            <div id="music-status-note" class="text-[10px] text-inkLight">
-                Gợi ý: Trình duyệt yêu cầu bấm <strong>Nhạc: Tắt</strong> hoặc <strong>Áp dụng</strong> để phát. Nếu video chặn nhúng, đổi sang file MP3.
-            </div>
-        </div>
+            <textarea id="err-desc" rows="2" placeholder="Mô tả lỗi (VD: bị văng, quá thiết bị, không vào được...)" class="w-full px-3 py-2 rounded-2xl border border-[var(--ink)] bg-[var(--panel)] outline-none"></textarea>
+            <button type="button" onclick="submitErrorReport()" class="neo-btn px-4 py-2 rounded-full bg-[var(--soft)]">Gửi báo lỗi &amp; Copy</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal chỉnh ngân hàng -->
+  <div id="bank-modal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="neo-card rounded-3xl p-5 max-w-sm w-full space-y-2.5 text-xs font-bold">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base">Cấu hình CK &amp; Fanpage</h3>
+        <button type="button" onclick="closeBankModal()">✕</button>
+      </div>
+      <input id="inp-bank" type="text" placeholder="Ngân hàng" class="w-full px-3 py-1.5 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+      <input id="inp-acc" type="text" placeholder="Số tài khoản" class="w-full px-3 py-1.5 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+      <input id="inp-owner" type="text" placeholder="Chủ tài khoản" class="w-full px-3 py-1.5 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+      <input id="inp-fb" type="url" placeholder="Link Fanpage" class="w-full px-3 py-1.5 rounded-xl border border-[var(--ink)] bg-[var(--panel)]" />
+      <button type="button" onclick="saveBank()" class="neo-btn w-full py-2 rounded-full bg-[var(--accent)] text-[#2D1820]">Lưu</button>
     </div>
+  </div>
 
-    <!-- =================================================================== -->
-    <!-- KHUNG CHÍNH CÓ TAI THỎ XINH XẮN                                     -->
-    <!-- =================================================================== -->
-    <div class="w-full max-w-3xl relative mt-2 z-10">
-        
-        <!-- Hai chiếc tai thỏ nhô lên trên viền khung -->
-        <div class="flex justify-between px-12 sm:px-20 -mb-3 relative z-0">
-            <!-- Tai trái + Nơ kẹo -->
-            <div class="relative">
-                <span class="absolute -left-9 -top-1 text-lg cute-float">🎀</span>
-                <div class="w-12 h-7 bg-[#FFF5F8] border-2 border-ink rounded-t-full flex items-end justify-center overflow-hidden">
-                    <div class="w-7 h-4 bg-[#FF8FB1] rounded-t-full border-t border-x border-ink"></div>
-                </div>
-            </div>
-            <!-- Đám mây & Tim nhỏ ở giữa 2 tai -->
-            <div class="flex items-center space-x-1.5 -mt-1 text-xs sm:text-sm">
-                <span class="cute-float-delay">🩷</span>
-                <span class="text-pink-400">✦</span>
-                <span class="cute-float">🧁</span>
-                <span class="text-pink-400">✦</span>
-                <span class="cute-float-delay">🩷</span>
-            </div>
-            <!-- Tai phải + Dâu tây -->
-            <div class="relative">
-                <span class="absolute -right-8 -top-1 text-lg cute-float-delay">🍓</span>
-                <div class="w-12 h-7 bg-[#FFF5F8] border-2 border-ink rounded-t-full flex items-end justify-center overflow-hidden">
-                    <div class="w-7 h-4 bg-[#FF8FB1] rounded-t-full border-t border-x border-ink"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Thân khung chính có viền lót hồng dâu bên trong -->
-        <div class="main-shell-outer glow-pulse bg-[#FFC2D4] line-shadow rounded-[2.2rem] p-2 sm:p-2.5 relative z-10 transition-colors duration-500">
-            <div class="main-shell-inner bg-[#FFF9FB] border-2 border-ink rounded-[1.8rem] p-3 sm:p-5 space-y-3.5 relative transition-colors duration-500">
-
-            <!-- 1. BANNER LOGO NAVIP (Có hiệu ứng ánh sáng chạy qua & cho phép đổi ảnh nền banner) -->
-            <div id="hero-banner-box" class="shimmer-light rounded-3xl line-border p-4 sm:p-5 text-center relative overflow-hidden bg-cover bg-center" style="background: linear-gradient(135deg, #FFC8DD 0%, #FFE5EC 50%, #FFAFCC 100%);">
-                <!-- Nút nhỏ đổi ảnh nền Banner -->
-                <label class="cursor-pointer absolute top-2 right-2 z-20 px-2 py-0.5 rounded-full bg-white/85 border border-ink text-[10px] font-bold text-ink hover:bg-pinkSoft" title="Đổi ảnh nền Banner">
-                    🖼️ Đổi nền
-                    <input type="file" accept="image/*" class="hidden" onchange="changeBannerBackground(event)">
-                </label>
-
-                <!-- Sticker trang trí 4 góc banner -->
-                <span class="absolute top-2.5 left-3.5 text-base sm:text-lg cute-float">🍰</span>
-                <span class="absolute bottom-2.5 left-4 text-sm sm:text-base cute-float-delay">🌸</span>
-                <span class="absolute bottom-2.5 right-4 text-sm sm:text-base cute-float">🐾</span>
-
-                <div class="flex justify-center items-center space-x-3 mb-1">
-                    <span class="text-sm sm:text-base">🍓</span>
-                    <span class="text-xs text-pink-600">✦</span>
-                    <span class="text-sm sm:text-base">🎀</span>
-                    <span class="text-xs text-pink-600">✦</span>
-                    <span class="text-sm sm:text-base">🍬</span>
-                </div>
-
-                <!-- Chữ NAVIP tạo hình đám mây hồng pastel ngọt ngào -->
-                <div class="inline-flex items-center justify-center relative py-1">
-                    <span class="navip-logo-text text-4xl sm:text-5xl tracking-wider">
-                        <span class="text-[#FF759F]">N</span><span class="text-[#FFA6C1]">A</span><span class="text-[#FFF0F5]">V</span><span class="text-[#FF8FAB]">I</span><span class="text-[#FFB3C6]">P</span>
-                    </span>
-                </div>
-
-                <div class="flex justify-center items-center space-x-3 mt-0.5 mb-2.5">
-                    <span class="text-xs text-pink-600">✦</span>
-                    <span class="text-sm sm:text-base">🧸</span>
-                    <span class="text-xs text-pink-600">♡</span>
-                    <span class="text-sm sm:text-base">🐰</span>
-                    <span class="text-xs text-pink-600">✦</span>
-                </div>
-
-                <!-- Pill thông tin dưới logo -->
-                <div class="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-white/95 border border-ink text-[10px] sm:text-xs font-bold shadow-xs">
-                    <span>🐰</span>
-                    <span>NAVIP.COM • ALL GÓI 1 THIẾT BỊ • MASCOT THỎ HỒNG</span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-pinkMain border border-ink inline-block"></span>
-                </div>
-            </div>
-
-            <!-- 2. THANH CHỮ CHẠY THÔNG BÁO (MARQUEE) -->
-            <div class="bg-[#FFEBF2] line-border rounded-full py-1.5 px-3 overflow-hidden">
-                <div class="marquee-track space-x-6 text-[11px] font-bold text-ink">
-                    <span>🌸 Chào mừng bạn ghé tiệm nhà Na</span>
-                    <span>•</span>
-                    <span>✨ Bấm vào app có VIP/SVIP để chọn tab xem giá</span>
-                    <span>•</span>
-                    <span>💌 Chuyển khoản xong chờ tin nhắn hỗ trợ trong 1 tiếng</span>
-                    <span>•</span>
-                    <span>📱 Mặc định 1 thiết bị • Không đổi máy/VPN/DNS</span>
-                    <span>•</span>
-                    <span>🍓 Chào mừng bạn ghé tiệm nhà Na</span>
-                    <span>•</span>
-                    <span>✨ Bấm vào app có VIP/SVIP để chọn tab xem giá</span>
-                    <span>•</span>
-                    <span>💌 Chuyển khoản xong chờ tin nhắn hỗ trợ trong 1 tiếng</span>
-                    <span>•</span>
-                    <span>📱 Mặc định 1 thiết bị • Không đổi máy/VPN/DNS</span>
-                </div>
-            </div>
-
-            <!-- 3. THANH ĐIỀU HƯỚNG 8 TAB CHỨC NĂNG -->
-            <div class="bg-white line-border rounded-full p-1.5 overflow-x-auto no-scrollbar">
-                <div class="flex items-center space-x-1 min-w-max mx-auto justify-between text-[11px] sm:text-xs font-bold">
-                    <button onclick="switchMainTab('xinh-dep')" data-tab="xinh-dep" class="nav-tab-btn px-3 py-1.5 rounded-full bg-pinkMain border border-ink shadow-sm transition">
-                        XINH ĐẸP
-                    </button>
-                    <button onclick="switchMainTab('chinh-sua')" data-tab="chinh-sua" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        ✂️ CHỈNH SỬA
-                    </button>
-                    <button onclick="switchMainTab('hoc-tap')" data-tab="hoc-tap" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        📖 HỌC TẬP
-                    </button>
-                    <button onclick="switchMainTab('quyen-loi')" data-tab="quyen-loi" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        QUYỀN LỢI
-                    </button>
-                    <button onclick="switchMainTab('luu-y')" data-tab="luu-y" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        🐰 LƯU Ý
-                    </button>
-                    <button onclick="switchMainTab('fb-bill')" data-tab="fb-bill" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        📷 FB • BILL
-                    </button>
-                    <button onclick="switchMainTab('chuyen-khoan')" data-tab="chuyen-khoan" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        💳 CHUYỂN KHOẢN
-                    </button>
-                    <button onclick="switchMainTab('bao-cao')" data-tab="bao-cao" class="nav-tab-btn px-3 py-1.5 rounded-full hover:bg-pinkSoft/60 transition">
-                        📊 BÁO CÁO
-                    </button>
-                </div>
-            </div>
-
-            <!-- =============================================================== -->
-            <!-- KHU VỰC 1: MENU BẢNG GIÁ (XINH ĐẸP • CHỈNH SỬA • HỌC TẬP)        -->
-            <!-- =============================================================== -->
-            <div id="view-menu" class="space-y-5">
-                
-                <!-- Thanh tìm kiếm & nút lọc nhanh -->
-                <div class="bg-white line-shadow-sm rounded-2xl p-3 space-y-2.5">
-                    <div class="flex space-x-2">
-                        <input type="text" id="search-input" oninput="applyCatalogFilter()" placeholder="🔍 Tìm nhanh app hoặc gói (VD: Wink, Meitu, SVIP, Canva...)" 
-                            class="flex-1 px-3.5 py-1.5 rounded-full border border-ink bg-[#FFF5F8] text-xs font-bold outline-none focus:bg-pinkSoft/60">
-                        <button onclick="resetCatalogFilter()" class="btn-press px-3.5 py-1.5 rounded-full bg-pinkSoft border border-ink text-xs font-bold hover:bg-pinkMain">
-                            🧹 Xóa lọc
-                        </button>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-                        <button onclick="setQuickTag('ALL')" data-qtag="ALL" class="qtag-btn px-3 py-0.5 rounded-full bg-pinkMain border border-ink">🌸 Tất cả</button>
-                        <button onclick="setQuickTag('SVIP')" data-qtag="SVIP" class="qtag-btn px-3 py-0.5 rounded-full bg-white border border-ink hover:bg-pinkSoft">👑 Có SVIP</button>
-                        <button onclick="setQuickTag('PRIVATE')" data-qtag="PRIVATE" class="qtag-btn px-3 py-0.5 rounded-full bg-white border border-ink hover:bg-pinkSoft">🐰 Dùng riêng</button>
-                        <button onclick="setQuickTag('CHINH_CHU')" data-qtag="CHINH_CHU" class="qtag-btn px-3 py-0.5 rounded-full bg-white border border-ink hover:bg-pinkSoft">💌 Chính chủ</button>
-                    </div>
-                </div>
-                <!-- NHÓM 1: XINH ĐẸP (Có vòng tròn Mascot Thỏ Hồng + Mặt trời vàng - Bấm vào để đổi ảnh!) -->
-                <div id="group-xinh-dep" class="space-y-3">
-                    <div class="flex justify-center">
-                        <div class="shimmer-light w-64 sm:w-72 h-40 rounded-[50%] bg-gradient-to-b from-[#FFC8DD] to-[#FFE5EC] line-shadow-sm flex items-center justify-center space-x-4 px-5 relative group">
-                            <span class="absolute top-2 left-6 text-sm cute-float">🎀</span>
-                            <span class="absolute bottom-2 right-6 text-sm cute-float-delay">🩷</span>
-                            <!-- Khung Mascot có thể bấm để thay ảnh tùy ý -->
-                            <label class="cursor-pointer relative flex-shrink-0" title="Bấm vào để đổi ảnh Mascot">
-                                <div id="mascot-slot-xinhdep" class="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center">
-                                    <!-- SVG Mascot Thỏ Hồng & Mặt Trời Vàng mặc định -->
-                                    <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="28" cy="36" r="14" fill="#FFE66D" stroke="#4A3531" stroke-width="3.5"/>
-                                        <ellipse cx="56" cy="30" rx="8" ry="20" transform="rotate(-8 56 30)" fill="#FF8FB1" stroke="#4A3531" stroke-width="3.5"/>
-                                        <ellipse cx="74" cy="30" rx="8" ry="20" transform="rotate(8 74 30)" fill="#FF8FB1" stroke="#4A3531" stroke-width="3.5"/>
-                                        <path d="M35 95 C35 62, 95 62, 95 95 Z" fill="#FF8FB1" stroke="#4A3531" stroke-width="3.5" stroke-linejoin="round"/>
-                                        <path d="M49 77 Q54 73 59 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                        <path d="M71 77 Q76 73 81 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                        <line x1="45" y1="83" x2="48" y2="87" stroke="#D90429" stroke-width="2.5" stroke-linecap="round"/>
-                                        <line x1="50" y1="83" x2="53" y2="87" stroke="#D90429" stroke-width="2.5" stroke-linecap="round"/>
-                                        <line x1="77" y1="83" x2="80" y2="87" stroke="#D90429" stroke-width="2.5" stroke-linecap="round"/>
-                                        <line x1="82" y1="83" x2="85" y2="87" stroke="#D90429" stroke-width="2.5" stroke-linecap="round"/>
-                                        <path d="M60 86 Q65 91 70 86" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    </svg>
-                                </div>
-                                <span class="absolute -bottom-1 right-0 px-1.5 py-0.5 rounded-full bg-white border border-ink text-[9px] font-bold text-ink opacity-90 group-hover:scale-105 transition">📷 Đổi</span>
-                                <input type="file" accept="image/*" class="hidden" onchange="changeMascotImage(event, 'xinhdep')">
-                            </label>
-                            <div class="font-display font-bold text-lg sm:text-xl leading-tight text-ink">
-                                XINH<br>ĐẸP 🍓
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="text-center text-[11px] font-bold text-inkLight">
-                        ✨ Bấm vào tên app để mở menu giá. WINK & XINGTU tách riêng 2 tab VIP / SVIP ✨
-                    </p>
-
-                    <div id="accordion-xinh-dep" class="space-y-2.5">
-                        <!-- Render Accordion Apps Xinh Đẹp -->
-                    </div>
-                </div>
-
-                <!-- NHÓM 2: CHỈNH SỬA -->
-                <div id="group-chinh-sua" class="space-y-3 pt-2">
-                    <div class="text-center">
-                        <div class="inline-flex items-center space-x-1.5 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#FFD6E5] to-[#FFB3C6] line-shadow-sm font-display font-bold text-sm sm:text-base">
-                            <span>✂️</span>
-                            <span>CHỈNH SỬA</span>
-                            <span>🎀</span>
-                        </div>
-                        <p class="text-[11px] font-bold text-inkLight mt-1.5">
-                            Bấm vào từng app để xem bảng giá chi tiết nha~
-                        </p>
-                    </div>
-
-                    <div id="accordion-chinh-sua" class="space-y-2.5">
-                        <!-- Render Accordion Apps Chỉnh Sửa -->
-                    </div>
-                </div>
-
-                <!-- NHÓM 3: HỌC TẬP -->
-                <div id="group-hoc-tap" class="space-y-3 pt-2">
-                    <div class="text-center">
-                        <div class="inline-flex items-center space-x-1.5 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#FFE5EC] to-[#FFC2D4] line-shadow-sm font-display font-bold text-sm sm:text-base">
-                            <span>📖</span>
-                            <span>HỌC TẬP</span>
-                            <span>🍓</span>
-                        </div>
-                        <p class="text-[11px] font-bold text-inkLight mt-1.5">
-                            Nâng cấp chính chủ & tài khoản học tập siêu tiện lợi 💌
-                        </p>
-                    </div>
-
-                    <div id="accordion-hoc-tap" class="space-y-2.5">
-                        <!-- Render Accordion Apps Học Tập -->
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- =============================================================== -->
-            <!-- KHU VỰC 2: TAB QUYỀN LỢI (WINK & MEITU)                         -->
-            <!-- =============================================================== -->
-            <div id="view-quyen-loi" class="hidden space-y-4">
-                <div class="flex justify-center">
-                    <div class="shimmer-light w-64 sm:w-72 h-40 rounded-[50%] bg-[#FCE4EC] line-border flex items-center justify-center space-x-4 px-5 group">
-                        <label class="cursor-pointer relative flex-shrink-0" title="Bấm để đổi ảnh Mascot">
-                            <div id="mascot-slot-quyenloi" class="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center">
-                                <svg width="96" height="96" viewBox="0 0 120 120" fill="none">
-                                    <circle cx="28" cy="36" r="14" fill="#FFEE58" stroke="#4A3531" stroke-width="3.5"/>
-                                    <ellipse cx="56" cy="30" rx="8" ry="20" transform="rotate(-8 56 30)" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <ellipse cx="74" cy="30" rx="8" ry="20" transform="rotate(8 74 30)" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <path d="M35 95 C35 62, 95 62, 95 95 Z" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <path d="M49 77 Q54 73 59 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M71 77 Q76 73 81 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M60 86 Q65 91 70 86" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                </svg>
-                            </div>
-                            <span class="absolute -bottom-1 right-0 px-1.5 py-0.5 rounded-full bg-white border border-ink text-[9px] font-bold text-ink">📷 Đổi</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="changeMascotImage(event, 'quyenloi')">
-                        </label>
-                        <div class="font-display font-bold text-lg sm:text-xl leading-tight">
-                            QUYỀN<br>LỢI
-                        </div>
-                    </div>
-                </div>
-
-                <p class="text-center text-xs font-bold text-inkLight">
-                    Chọn WINK hoặc MEITU để xem chi tiết quyền lợi.
-                </p>
-
-                <!-- 2 Nút chọn WINK / MEITU -->
-                <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
-                    <button onclick="switchBenefitSubTab('wink')" id="btn-benefit-wink" class="btn-press py-2.5 px-4 rounded-2xl bg-pinkMain line-shadow-sm flex items-center justify-center space-x-2 font-display font-bold text-sm">
-                        <span class="w-6 h-6 rounded-full bg-mintSoft border border-ink flex items-center justify-center text-xs">W</span>
-                        <span>WINK</span>
-                    </button>
-                    <button onclick="switchBenefitSubTab('meitu')" id="btn-benefit-meitu" class="btn-press py-2.5 px-4 rounded-2xl bg-pinkSoft line-shadow-sm flex items-center justify-center space-x-2 font-display font-bold text-sm">
-                        <span class="w-6 h-6 rounded-full bg-white border border-ink flex items-center justify-center text-xs">M</span>
-                        <span>MEITU</span>
-                    </button>
-                </div>
-
-                <!-- Bảng so sánh WINK -->
-                <div id="benefit-panel-wink" class="bg-white line-shadow-sm rounded-3xl p-4 corner-tape">
-                    <div class="flex items-center justify-center space-x-2 mb-3">
-                        <span class="w-6 h-6 rounded-full bg-mintSoft border border-ink flex items-center justify-center text-xs font-bold">W</span>
-                        <h3 class="font-display font-bold text-base">So sánh quyền lợi WINK</h3>
-                    </div>
-
-                    <div class="overflow-x-auto rounded-2xl border border-ink">
-                        <table class="w-full text-[11px] sm:text-xs text-center border-collapse">
-                            <thead>
-                                <tr class="font-bold border-b border-ink">
-                                    <th class="p-2.5 bg-pinkSoft text-left">Quyền lợi</th>
-                                    <th class="p-2.5 bg-[#FFF9FB]">Cutie</th>
-                                    <th class="p-2.5 bg-mintSoft">VIP</th>
-                                    <th class="p-2.5 bg-[#FFF8E7]">VIP+<span class="block text-[9px] font-normal">(Phổ biến)</span></th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-ink/20 font-bold">
-                                <tr>
-                                    <td class="p-2.5 text-left">Làm đẹp</td>
-                                    <td class="p-2.5 text-inkLight">Tính năng cơ bản</td>
-                                    <td class="p-2.5 bg-mintSoft/30">Tính năng VIP</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">Tất cả tính năng</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Chỉnh sửa</td>
-                                    <td class="p-2.5 text-inkLight">Tính năng cơ bản</td>
-                                    <td class="p-2.5 bg-mintSoft/30">Tính năng VIP</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">Tất cả tính năng</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Tài nguyên</td>
-                                    <td class="p-2.5">50+</td>
-                                    <td class="p-2.5 bg-mintSoft/30">5000+</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">Truy cập tài nguyên không giới hạn</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Chia sẻ nhiều nền tảng</td>
-                                    <td class="p-2.5">—</td>
-                                    <td class="p-2.5 bg-mintSoft/30">Di động / Tablet</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">PC / Di động / Tablet</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Dung lượng cloud</td>
-                                    <td class="p-2.5">512MB</td>
-                                    <td class="p-2.5 bg-mintSoft/30">512MB</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">128GB</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Xử lý qua cloud</td>
-                                    <td class="p-2.5 text-[10px]">APP: —<br>PC: —</td>
-                                    <td class="p-2.5 bg-mintSoft/30 text-[10px]">APP: 50 ảnh/ngày, 20p video/ngày<br>PC: —</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50 text-[10px]">APP: 100 ảnh/ngày, 60p video/ngày<br>PC: Hạn mức được chia sẻ</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Ưu tiên xử lý</td>
-                                    <td class="p-2.5">—</td>
-                                    <td class="p-2.5 bg-mintSoft/30">✓</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">✓</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2.5 text-left">Hạn mức xử lý 1 clip</td>
-                                    <td class="p-2.5">—</td>
-                                    <td class="p-2.5 bg-mintSoft/30">10min</td>
-                                    <td class="p-2.5 bg-[#FFF8E7]/50">60min</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Bảng quyền lợi MEITU S-QUÝP -->
-                <div id="benefit-panel-meitu" class="hidden bg-white line-shadow-sm rounded-3xl p-4 sm:p-5 corner-tape space-y-2.5">
-                    <div class="flex items-center justify-center space-x-2 mb-2">
-                        <span class="w-6 h-6 rounded-full bg-pinkSoft border border-ink flex items-center justify-center text-xs font-bold">M</span>
-                        <h3 class="font-display font-bold text-base">Quyền lợi MEITU S-QUÝP (VIP+)</h3>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-pinkSoft/40 border border-ink text-xs font-bold">📱 <strong>Đa nền tảng:</strong> Điện thoại / PC / Tablet.</div>
-                    <div class="p-3 rounded-2xl bg-pinkSoft/40 border border-ink text-xs font-bold">🪄 <strong>AI chuyên sâu:</strong> AI Flash (cứu sáng cực mạnh), AI Retouch nâng cao, tạo mẫu AI.</div>
-                    <div class="p-3 rounded-2xl bg-pinkSoft/40 border border-ink text-xs font-bold">👑 <strong>Full Option:</strong> Bao gồm tất cả của VIP cộng thêm các Filter/Tone màu “Premium” chỉ dành riêng cho SVIP.</div>
-                    <div class="p-3 rounded-2xl bg-pinkSoft/40 border border-ink text-xs font-bold">🐾 <strong>Hoàn toàn không quảng cáo.</strong></div>
-                    <div class="p-3 rounded-2xl bg-pinkSoft/40 border border-ink text-xs font-bold">🎨 <strong>Độc quyền:</strong> Các tone chân dung nghệ thuật và chức năng chỉnh sửa chi tiết hơn (như cấu trúc mặt chuyên sâu).</div>
-                    <div class="p-3 rounded-2xl bg-pinkSoft/40 border border-ink text-xs font-bold">♾️ <strong>Sử dụng không giới hạn.</strong></div>
-                </div>
-            </div>
-
-            <!-- =============================================================== -->
-            <!-- KHU VỰC 3: TAB LƯU Ý NAVIP.COM                                  -->
-            <!-- =============================================================== -->
-            <div id="view-luu-y" class="hidden space-y-4">
-                <div class="flex justify-center">
-                    <div class="shimmer-light w-64 sm:w-72 h-40 rounded-[50%] bg-[#FCE4EC] line-border flex items-center justify-center space-x-3 px-4 group">
-                        <label class="cursor-pointer relative flex-shrink-0" title="Bấm để đổi ảnh Mascot">
-                            <div id="mascot-slot-luuy" class="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center">
-                                <svg width="96" height="96" viewBox="0 0 120 120" fill="none">
-                                    <circle cx="28" cy="36" r="14" fill="#FFEE58" stroke="#4A3531" stroke-width="3.5"/>
-                                    <ellipse cx="56" cy="30" rx="8" ry="20" transform="rotate(-8 56 30)" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <ellipse cx="74" cy="30" rx="8" ry="20" transform="rotate(8 74 30)" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <path d="M35 95 C35 62, 95 62, 95 95 Z" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <path d="M49 77 Q54 73 59 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M71 77 Q76 73 81 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M60 86 Q65 91 70 86" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                </svg>
-                            </div>
-                            <span class="absolute -bottom-1 right-0 px-1.5 py-0.5 rounded-full bg-white border border-ink text-[9px] font-bold text-ink">📷 Đổi</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="changeMascotImage(event, 'luuy')">
-                        </label>
-                        <div class="font-display font-bold text-base sm:text-lg leading-tight text-center">
-                            LƯU Ý<br>NAVIP.com
-                        </div>
-                    </div>
-                </div>
-
-                <p class="text-center text-[11px] font-bold text-inkLight">
-                    Vui lòng đọc kỹ & tuân thủ để được bảo hành đầy đủ.
-                </p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <!-- 1. Quy định thiết bị -->
-                    <div class="bg-mintSoft/70 line-shadow-sm rounded-2xl p-4 corner-tape">
-                        <h4 class="font-display font-bold text-sm mb-2">1. Quy định thiết bị</h4>
-                        <ul class="text-xs font-bold space-y-1.5 list-disc pl-4 text-ink/90">
-                            <li>Tài khoản mặc định dùng cho 1 thiết bị.</li>
-                            <li>Đăng nhập lần đầu máy nào thì cố định máy đó.</li>
-                            <li>Không đăng nhập máy thứ 2.</li>
-                            <li>Đổi / thêm máy liên hệ shop để mua thêm slot.</li>
-                        </ul>
-                    </div>
-
-                    <!-- 2. Cấm -->
-                    <div class="bg-pinkSoft/70 line-shadow-sm rounded-2xl p-4 corner-tape">
-                        <h4 class="font-display font-bold text-sm mb-2">2. Cấm</h4>
-                        <ul class="text-xs font-bold space-y-1.5 list-disc pl-4 text-ink/90">
-                            <li>Thay đổi thông tin tài khoản.</li>
-                            <li>Đổi thông tin thiết bị (reset, VPN, DNS, đăng xuất).</li>
-                            <li>Không đổi máy hay chuyển dữ liệu trên máy mới.</li>
-                        </ul>
-                    </div>
-
-                    <!-- 3. Thời gian đăng nhập - khiếu nại -->
-                    <div class="bg-[#FFFDF5] line-shadow-sm rounded-2xl p-4 corner-tape">
-                        <h4 class="font-display font-bold text-sm mb-2">3. Thời gian đăng nhập - khiếu nại</h4>
-                        <ul class="text-xs font-bold space-y-1.5 list-disc pl-4 text-ink/90">
-                            <li>Tài khoản ổn định, không out/văng (nếu bị out báo shop liền).</li>
-                            <li>Sau 1 tiếng kể từ khi đăng nhập thành công không hỗ trợ khiếu nại lỗi tài khoản/quá thiết bị.</li>
-                        </ul>
-                    </div>
-
-                    <!-- 4. Chế tài vi phạm -->
-                    <div class="bg-mintSoft/50 line-shadow-sm rounded-2xl p-4 corner-tape">
-                        <h4 class="font-display font-bold text-sm mb-2">4. Chế tài vi phạm</h4>
-                        <ul class="text-xs font-bold space-y-1.5 list-disc pl-4 text-ink/90">
-                            <li>Không bảo hành toàn bộ máy.</li>
-                            <li>Thu hồi lại tài khoản.</li>
-                            <li>Đền bù / bồi thường thiệt hại (nếu có).</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 5. Lưu ý khi giao dịch -->
-                <div class="bg-pinkSoft/50 line-shadow-sm rounded-2xl p-4 corner-tape">
-                    <h4 class="font-display font-bold text-sm mb-2">5. Lưu ý khi giao dịch</h4>
-                    <ul class="text-xs font-bold space-y-1.5 list-disc pl-4 text-ink/90">
-                        <li>Khi đã chuyển khoản các gói acc sẵn: vui lòng chờ tin nhắn để đăng nhập ngay, có gì shop hỗ trợ kịp (lâu quá 1 tiếng sẽ không hỗ trợ được).</li>
-                        <li>Các gói cần thời gian lâu: shop sẽ báo trước khi mua (thường 30 phút hoặc hơn). Cảm ơn bạn đã tin tưởng!</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- =============================================================== -->
-            <!-- KHU VỰC 4: TAB FB • BILL (LƯU TRỮ & XEM BILL FEEDBACK)          -->
-            <!-- =============================================================== -->
-            <div id="view-fb-bill" class="hidden space-y-4">
-                <div class="flex justify-center">
-                    <div class="shimmer-light w-64 sm:w-72 h-40 rounded-[50%] bg-mintSoft line-border flex items-center justify-center space-x-3 px-4 group">
-                        <label class="cursor-pointer relative flex-shrink-0" title="Bấm để đổi ảnh Mascot">
-                            <div id="mascot-slot-fbbill" class="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center">
-                                <svg width="96" height="96" viewBox="0 0 120 120" fill="none">
-                                    <circle cx="28" cy="36" r="14" fill="#FFEE58" stroke="#4A3531" stroke-width="3.5"/>
-                                    <ellipse cx="56" cy="30" rx="8" ry="20" transform="rotate(-8 56 30)" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <ellipse cx="74" cy="30" rx="8" ry="20" transform="rotate(8 74 30)" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <path d="M35 95 C35 62, 95 62, 95 95 Z" fill="#F8A5C2" stroke="#4A3531" stroke-width="3.5"/>
-                                    <path d="M49 77 Q54 73 59 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M71 77 Q76 73 81 77" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M60 86 Q65 91 70 86" stroke="#4A3531" stroke-width="3" stroke-linecap="round"/>
-                                </svg>
-                            </div>
-                            <span class="absolute -bottom-1 right-0 px-1.5 py-0.5 rounded-full bg-white border border-ink text-[9px] font-bold text-ink">📷 Đổi</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="changeMascotImage(event, 'fbbill')">
-                        </label>
-                        <div class="font-display font-bold text-lg leading-tight text-center">
-                            FB •<br>BILL
-                        </div>
-                    </div>
-                </div>
-
-                <p class="text-center text-[11px] font-bold text-inkLight">
-                    Tải nhiều ảnh bill từ máy để lưu trên trình duyệt và xem lại dễ dàng.
-                </p>
-
-                <div class="bg-white line-shadow-sm rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center space-x-2">
-                        <label class="btn-press cursor-pointer px-3.5 py-1.5 rounded-full bg-mintMain border border-ink text-xs font-bold inline-flex items-center space-x-1.5">
-                            <span>⬆️ Tải ảnh bill lên</span>
-                            <input type="file" id="bill-gallery-input" accept="image/*" multiple class="hidden" onchange="handleGalleryUpload(event)">
-                        </label>
-                        <span id="bill-count-badge" class="px-3 py-1 rounded-full bg-pinkSoft border border-ink text-[11px] font-bold">
-                            0 ảnh bill
-                        </span>
-                    </div>
-                    <a id="fb-shop-link-btn" href="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn-press px-4 py-1.5 rounded-full bg-pinkMain border border-ink text-xs font-bold">
-                        Mở Facebook shop
-                    </a>
-                </div>
-
-                <div id="bill-gallery-container" oncontextmenu="return false;" class="select-none bg-white border-2 border-dashed border-ink/50 rounded-3xl p-6 text-center min-h-[160px] flex flex-col items-center justify-center">
-                    <span class="text-3xl mb-1">🐰</span>
-                    <p class="font-display font-bold text-sm">Chưa có ảnh bill nào</p>
-                    <p class="text-[11px] font-bold text-inkLight mt-0.5">Bấm "Tải ảnh bill lên" để chọn nhiều ảnh bill/feedback từ máy (Chế độ chỉ xem, không lưu về).</p>
-                </div>
-            </div>
-
-            <!-- =============================================================== -->
-            <!-- KHU VỰC 5: TAB CHUYỂN KHOẢN NAVIP.COM (TÍCH HỢP WEBHOOK)        -->
-            <!-- =============================================================== -->
-            <div id="view-chuyen-khoan" class="hidden space-y-4">
-                <div class="text-center">
-                    <div class="inline-flex items-center space-x-1.5 px-5 py-1.5 rounded-full bg-pinkSoft line-shadow-sm font-display font-bold text-sm sm:text-base">
-                        <span>💳</span>
-                        <span>CHUYỂN KHOẢN NAVIP.com</span>
-                    </div>
-                    <p class="text-[11px] font-bold text-inkLight mt-1.5">
-                        Bấm hiện ảnh QR/CK, lưu thông tin ngân hàng và xác nhận bill gửi thẳng về Webhook Google Sheet!
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Cột Trái: Ảnh QR / Thông tin CK -->
-                    <div class="bg-white line-shadow-sm rounded-3xl p-4 corner-tape flex flex-col justify-between space-y-3">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <h4 class="font-display font-bold text-sm leading-tight">Ảnh QR / Thông<br>tin CK</h4>
-                                <div class="flex space-x-1.5 text-[11px] font-bold">
-                                    <button type="button" onclick="toggleQRBox()" class="btn-press px-2.5 py-1 rounded-xl bg-pinkSoft border border-ink">Hiện/Ẩn QR</button>
-                                    <label class="btn-press cursor-pointer px-2.5 py-1 rounded-xl bg-mintSoft border border-ink">
-                                        Đổi QR
-                                        <input type="file" accept="image/*" class="hidden" onchange="uploadCustomQR(event)">
-                                    </label>
-                                </div>
-                            </div>
-
-                            <!-- Khung QR -->
-                            <div id="qr-box-wrapper" class="w-full h-48 rounded-2xl bg-[#FFFDF5] border border-ink flex flex-col items-center justify-center p-2 text-center overflow-hidden mb-3">
-                                <img id="ck-qr-image" src="https://img.vietqr.io/image/MB-0987654321-compact2.png?addInfo=NAVIP" 
-                                     onerror="this.style.display='none'; document.getElementById('qr-fallback-text').classList.remove('hidden');"
-                                     alt="QR Chuyển khoản" class="max-h-full max-w-full object-contain rounded-xl">
-                                <p id="qr-fallback-text" class="hidden text-[11px] font-bold text-inkLight px-4">
-                                    Chưa có ảnh QR CK. Bấm "Đổi QR" để tải ảnh từ máy.
-                                </p>
-                            </div>
-
-                            <!-- Thông tin tài khoản -->
-                            <div class="bg-[#FFFDF5] border border-ink rounded-2xl p-3 text-xs font-bold space-y-1">
-                                <div>Ngân hàng: <span id="bank-name-display" class="text-ink">MB Bank</span></div>
-                                <div class="flex items-center justify-between">
-                                    <span>Số tài khoản: <span id="bank-acc-display" class="font-mono text-pink-600">0987654321</span></span>
-                                    <button type="button" onclick="copyTextToClip(document.getElementById('bank-acc-display').textContent)" class="px-2 py-0.5 rounded bg-pinkSoft border border-ink text-[10px]">Copy</button>
-                                </div>
-                                <div>Chủ tài khoản: <span id="bank-owner-display">NAVIP SHOP</span></div>
-                                <div>Nội dung mẫu: <span id="bank-memo-display" class="text-emerald-700">NAVIP + Ten app</span></div>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="toggleEditBankModal()" class="btn-press w-full py-2 rounded-full bg-pinkSoft border border-ink text-xs font-bold">
-                            Chỉnh nhanh thông tin CK (chủ shop)
-                        </button>
-                    </div>
-
-                    <!-- Cột Phải: Xác nhận đã chuyển khoản (Kết nối Webhook) -->
-                    <div class="bg-white line-shadow-sm rounded-3xl p-4 corner-tape flex flex-col justify-between space-y-3">
-                        <div class="space-y-2.5">
-                            <h4 class="font-display font-bold text-sm">Xác nhận đã chuyển khoản</h4>
-
-                            <div class="p-2.5 rounded-2xl bg-pinkSoft/50 border border-ink text-[11px] font-bold text-ink/90 leading-relaxed">
-                                ✅ Đã gắn sẵn <strong>Webhook Google Sheet</strong> của shop! Khi bấm xác nhận, đơn hàng sẽ gửi thẳng về hệ thống & tự động copy mẫu tin nhắn cho bạn.
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="text" id="ck-customer-name" oninput="updateLiveMessagePreview()" placeholder="Tên FB / Tên khách *" 
-                                    class="px-3 py-1.5 rounded-full border border-ink bg-[#FFFDF9] text-xs font-bold outline-none focus:bg-pinkSoft/30">
-                                <input type="text" id="ck-package-name" oninput="updateLiveMessagePreview()" placeholder="Gói đã CK (VD: Wink SVIP) *" 
-                                    class="px-3 py-1.5 rounded-full border border-ink bg-[#FFFDF9] text-xs font-bold outline-none focus:bg-pinkSoft/30">
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="text" id="ck-contact" placeholder="Zalo / Link FB nhận acc *" 
-                                    class="px-3 py-1.5 rounded-full border border-ink bg-[#FFFDF9] text-xs font-bold outline-none focus:bg-pinkSoft/30">
-                                <select id="ck-device" class="px-3 py-1.5 rounded-full border border-ink bg-[#FFFDF9] text-xs font-bold outline-none">
-                                    <option value="iOS">🍎 iOS</option>
-                                    <option value="Android">🤖 Android</option>
-                                    <option value="PC/Laptop">💻 PC / Laptop</option>
-                                </select>
-                            </div>
-
-                            <div class="flex items-center space-x-2">
-                                <label class="btn-press cursor-pointer w-full text-center py-1.5 px-3 rounded-full bg-mintMain border border-ink text-[11px] font-bold">
-                                    <span id="ck-bill-label">📎 Đính kèm ảnh bill CK (tự nén gửi Tele)</span>
-                                    <input type="file" accept="image/*" class="hidden" onchange="attachCKBill(event)">
-                                </label>
-                            </div>
-
-                            <!-- Khung xem trước mẫu tin nhắn tự động -->
-                            <div id="live-msg-box" class="bg-[#FFFDF5] border border-ink rounded-2xl p-3 text-[11px] font-bold leading-relaxed">
-                                Chào NAVIP.com, mình đã chuyển khoản:<br>
-                                - Khách: (Chưa nhập tên)<br>
-                                - Gói: (Chưa nhập gói)<br>
-                                - Nội dung CK: NAVIP + Ten app<br>
-                                - Bill: Sẽ gửi ảnh bill ở tin nhắn tiếp theo
-                            </div>
-                        </div>
-
-                        <button type="button" id="btn-confirm-ck" onclick="submitTransferConfirmation()" class="btn-press w-full py-2.5 px-4 rounded-2xl bg-pinkMain line-shadow-sm font-display font-bold text-xs sm:text-sm leading-snug">
-                            Gửi Webhook + Copy nội dung CK & Mở FB shop 🚀
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Lịch sử xác nhận CK tạm thời trên máy này (Đã bật chế độ bảo mật che thông tin khách) -->
-                <div class="bg-white line-shadow-sm rounded-2xl p-3.5">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="font-display font-bold text-xs">🔒 Lịch sử xác nhận CK (Thông tin khách đã được bảo mật)</span>
-                        <button type="button" onclick="clearLocalHistory()" class="text-[11px] font-bold text-inkLight hover:text-pink-600 underline">Xóa lịch sử</button>
-                    </div>
-                    <div id="local-ck-history" class="text-[11px] font-bold text-inkLight">
-                        Chưa có lần xác nhận CK nào trên máy này.
-                    </div>
-                </div>
-            </div>
-
-            <!-- =============================================================== -->
-            <!-- KHU VỰC 6: TAB BÁO CÁO NAVIP.COM (THỐNG KÊ & WEBHOOK)           -->
-            <!-- =============================================================== -->
-            <div id="view-bao-cao" class="hidden space-y-4">
-                <div class="text-center">
-                    <div class="inline-flex items-center space-x-1.5 px-5 py-1.5 rounded-full bg-mintSoft line-shadow-sm font-display font-bold text-sm sm:text-base">
-                        <span>BÁO CÁO NAVIP.com</span>
-                    </div>
-                    <p class="text-[11px] font-bold text-inkLight mt-1.5">
-                        Thống kê hoạt động trên trình duyệt, xuất CSV/JSON và cấu hình Webhook nhận dữ liệu.
-                    </p>
-                </div>
-
-                <!-- 5 Ô Thống Kê (Đã thêm ô Số đơn hoàn thành) -->
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
-                    <div class="bg-white line-shadow-sm rounded-2xl p-3">
-                        <div class="text-[10px] font-bold text-inkLight">Lượt mở đặt hàng</div>
-                        <div id="stat-open-order" class="font-display font-bold text-2xl mt-1">0</div>
-                    </div>
-                    <div class="bg-white line-shadow-sm rounded-2xl p-3">
-                        <div class="text-[10px] font-bold text-inkLight">Copy & mở FB</div>
-                        <div id="stat-copy-fb" class="font-display font-bold text-2xl mt-1">0</div>
-                    </div>
-                    <div class="bg-white line-shadow-sm rounded-2xl p-3">
-                        <div class="text-[10px] font-bold text-inkLight">Lượt xem QR CK</div>
-                        <div id="stat-view-qr" class="font-display font-bold text-2xl mt-1">0</div>
-                    </div>
-                    <div class="bg-white line-shadow-sm rounded-2xl p-3">
-                        <div class="text-[10px] font-bold text-inkLight">Bill & xác nhận CK</div>
-                        <div id="stat-confirm-ck" class="font-display font-bold text-2xl mt-1">0</div>
-                    </div>
-                    <div class="col-span-2 sm:col-span-1 bg-gradient-to-b from-[#FFD6E5] to-[#FFB3C6] line-shadow-sm rounded-2xl p-3">
-                        <div class="text-[10px] font-bold text-ink">✅ Số đơn hoàn thành</div>
-                        <div class="flex items-center justify-center space-x-2 mt-1">
-                            <button type="button" onclick="adjustCompletedOrders(-1)" class="w-6 h-6 rounded-full bg-white border border-ink text-xs font-bold leading-none hover:bg-pinkSoft">-</button>
-                            <div id="stat-completed-orders" class="font-display font-bold text-2xl text-pink-900">0</div>
-                            <button type="button" onclick="adjustCompletedOrders(1)" class="w-6 h-6 rounded-full bg-pinkMain border border-ink text-xs font-bold leading-none hover:bg-pinkSoft">+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Xuất báo cáo & Webhook URL -->
-                <div class="bg-white line-shadow-sm rounded-3xl p-4 space-y-3">
-                    <div class="flex flex-wrap gap-2 text-xs font-bold">
-                        <button onclick="exportLogsCSV()" class="btn-press px-3.5 py-1.5 rounded-full bg-mintMain border border-ink">Xuất báo cáo .CSV</button>
-                        <button onclick="exportLogsJSON()" class="btn-press px-3.5 py-1.5 rounded-full bg-pinkSoft border border-ink">Xuất báo cáo .JSON</button>
-                        <button onclick="resetCustomImages()" class="btn-press px-3.5 py-1.5 rounded-full bg-[#FFE66D] border border-ink text-ink">🔄 Khôi phục ảnh gốc</button>
-                        <button onclick="resetStatsAndLogs()" class="btn-press px-3.5 py-1.5 rounded-full bg-white border border-ink">Xóa thống kê</button>
-                    </div>
-
-                    <div class="border-t border-dashed border-ink/30 pt-3">
-                        <label class="block text-xs font-bold mb-1.5">Webhook / Form endpoint (đã gắn sẵn URL Google Apps Script của bạn)</label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="webhook-url-input" 
-                                value="https://script.google.com/macros/s/AKfycbyr0zgdA6rDLMbxNsUEx36SMYkbIDOMfBO8BZ-MpwdkUCtwi8YdSdlkOY5RcTEBg4ZtSg/exec"
-                                class="flex-1 px-3.5 py-1.5 rounded-full border border-ink bg-[#FFFDF9] text-xs font-mono font-bold outline-none">
-                            <button onclick="saveWebhookUrl()" class="btn-press px-4 py-1.5 rounded-full bg-mintSoft border border-ink text-xs font-bold">
-                                Lưu Webhook
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Form Gửi Báo Cáo Lỗi Nhanh Cho Khách -->
-                <div class="bg-pinkSoft/50 line-shadow-sm rounded-3xl p-4 space-y-2.5">
-                    <h4 class="font-display font-bold text-sm">🧸 Gửi Báo Cáo Lỗi / Khiếu Nại Tài Khoản</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" id="issue-contact" placeholder="Zalo / FB của bạn *" class="px-3 py-1.5 rounded-full border border-ink bg-white text-xs font-bold outline-none">
-                        <input type="text" id="issue-package" placeholder="Gói gặp lỗi (VD: Meitu, Wink...) *" class="px-3 py-1.5 rounded-full border border-ink bg-white text-xs font-bold outline-none">
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" id="issue-desc" placeholder="Mô tả lỗi (VD: Bị out tài khoản, hết hạn VIP...) *" class="flex-1 px-3 py-1.5 rounded-full border border-ink bg-white text-xs font-bold outline-none">
-                        <button onclick="submitIssueReport()" class="btn-press px-4 py-1.5 rounded-full bg-pinkMain border border-ink text-xs font-bold whitespace-nowrap">
-                            Gửi lỗi 💌
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Log hoạt động gần nhất -->
-                <div class="bg-white line-shadow-sm rounded-2xl p-4">
-                    <h4 class="font-display font-bold text-xs mb-2">Log hoạt động gần nhất</h4>
-                    <div id="activity-log-list" class="text-[11px] font-bold text-inkLight space-y-1 max-h-44 overflow-y-auto">
-                        Chưa có log hoạt động nào.
-                    </div>
-                </div>
-            </div>
-
-            </div>
-        </div>
+  <!-- Modal nhận acc -->
+  <div id="done-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="neo-card rounded-3xl p-5 max-w-sm w-full text-center space-y-3 text-xs font-bold">
+      <div class="text-3xl">🐰</div>
+      <h3 class="font-display text-base">Đã gửi đơn!</h3>
+      <div id="done-summary" class="rounded-2xl border border-[var(--ink)] bg-[var(--panel)] p-3 text-left space-y-1"></div>
+      <a id="done-fb-btn" href="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="neo-btn block w-full py-2.5 rounded-2xl bg-[var(--accent)] text-[#2D1820]">
+        💌 Nhắn Fanpage nhận acc
+      </a>
+      <button type="button" onclick="document.getElementById('done-modal').classList.add('hidden')" class="underline text-[var(--muted)]">Đóng</button>
     </div>
+  </div>
 
-    <!-- Nút Nổi Góc Phải Dưới (Icon Chuột + Pill Thỏ Top) -->
-    <div class="fixed bottom-4 right-3 z-40 flex flex-col items-end space-y-1">
-        <div class="flex items-center space-x-1 text-lg animate-bounce">
-            <span>🍓</span>
-            <span>🐭</span>
-        </div>
-        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn-press px-3 py-1 rounded-full bg-pinkMain line-shadow-sm text-[11px] font-bold flex items-center space-x-1">
-            <span>🐰</span>
-            <span>Top</span>
-        </button>
-    </div>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-4 z-50 neo-card rounded-2xl px-4 py-2.5 text-xs font-bold transition-all duration-200 opacity-0 translate-y-6 pointer-events-none"></div>
 
-    <!-- Modal Chỉnh Nhanh Thông Tin CK (Dành cho chủ shop) -->
-    <div id="edit-bank-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white line-shadow rounded-3xl p-5 max-w-sm w-full space-y-3">
-            <div class="flex items-center justify-between">
-                <h3 class="font-display font-bold text-base">⚙️ Chỉnh thông tin ngân hàng & FB</h3>
-                <button onclick="toggleEditBankModal()" class="text-ink hover:text-pink-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="space-y-2 text-xs font-bold">
-                <div>
-                    <label class="block mb-1">Tên ngân hàng:</label>
-                    <input type="text" id="edit-bank-name" value="MB Bank" class="w-full px-3 py-1.5 rounded-xl border border-ink">
-                </div>
-                <div>
-                    <label class="block mb-1">Số tài khoản:</label>
-                    <input type="text" id="edit-bank-acc" value="0987654321" class="w-full px-3 py-1.5 rounded-xl border border-ink">
-                </div>
-                <div>
-                    <label class="block mb-1">Chủ tài khoản:</label>
-                    <input type="text" id="edit-bank-owner" value="NAVIP SHOP" class="w-full px-3 py-1.5 rounded-xl border border-ink">
-                </div>
-                <div>
-                    <label class="block mb-1">Link Fanpage Facebook shop:</label>
-                    <input type="text" id="edit-fb-url" value="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" class="w-full px-3 py-1.5 rounded-xl border border-ink">
-                </div>
-            </div>
-            <button onclick="saveBankInfo()" class="btn-press w-full py-2 rounded-full bg-pinkMain border border-ink font-display font-bold text-xs">
-                Lưu thông tin ✨
-            </button>
-        </div>
-    </div>
+  <script>
+    const DEFAULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbyr0zgdA6rDLMbxNsUEx36SMYkbIDOMfBO8BZ-MpwdkUCtwi8YdSdlkOY5RcTEBg4ZtSg/exec";
+    const DEFAULT_FB = "https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr";
+    const DEFAULT_QR = "https://img.vietqr.io/image/MB-0987654321-compact2.png?addInfo=NAVIP";
+    const DEFAULT_AUDIO = "./bgm.mp3";
+    const DEFAULT_YT = "https://youtu.be/akgZBfXeNGQ";
 
-    <!-- Modal Bảng Dẫn Link Facebook Lấy Acc Sau Khi Chuyển Khoản Xong -->
-    <div id="post-ck-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="shimmer-light bg-white line-shadow rounded-3xl p-5 max-w-sm w-full text-center space-y-3.5 relative">
-            <button type="button" onclick="closePostCkModal()" class="w-7 h-7 rounded-full bg-pinkSoft border border-ink text-xs font-bold absolute top-3 right-3 hover:bg-pinkMain">✕</button>
-            
-            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-b from-[#FFC8DD] to-[#FFE5EC] border-2 border-ink flex items-center justify-center text-3xl cute-float">
-                🐰
-            </div>
+    const APPS = [
+      { id: "meitu", cat: "xinh-dep", code: "M", name: "MEITU SVIP (VIP+)", badges: ["SVIP", "Dùng riêng"], tags: ["SVIP", "PRIVATE"], note: "Có acc sau 1–24h", packages: [
+        ["6–7 ngày", "25k"], ["12–14 ngày", "45k"], ["28–30 ngày", "70k"], ["2 tháng", "135k"], ["3 tháng", "175k"], ["1 năm", "435k"],
+        ["7 ngày DÙNG RIÊNG (3 máy)", "65k"], ["1 tháng DÙNG RIÊNG (3 máy)", "175k"]
+      ]},
+      { id: "wink", cat: "xinh-dep", code: "W", name: "WINK SVIP & VIP", badges: ["VIP / SVIP"], tags: ["SVIP"], note: "Chọn tab VIP hoặc SVIP", tabs: {
+        VIP: [["1 tháng (chỉ iOS)", "95k"], ["1 năm (chỉ iOS)", "500k"]],
+        SVIP: [["28–30 ngày (iOS/PC)", "110k"], ["1 năm (iOS/PC)", "780k"]]
+      }},
+      { id: "xingtu", cat: "xinh-dep", code: "X", name: "XINGTU", badges: ["VIP / SVIP", "Chính chủ"], tags: ["SVIP", "CHINH_CHU"], note: "Có acc sau ~15 phút", tabs: {
+        VIP: [["1 ngày", "25k"], ["28–30 ngày", "80k"]],
+        SVIP: [["1 ngày", "35k"], ["7 ngày", "80k"], ["28–30 ngày", "105k"], ["1 tháng chính chủ", "185k"], ["1 năm chính chủ", "810k"]]
+      }},
+      { id: "hypic", cat: "xinh-dep", code: "H", name: "HYPIC PRO", badges: ["1 thiết bị"], tags: [], note: "Mặc định 1 thiết bị", packages: [["7 tháng", "260k"]] },
+      { id: "xinghui", cat: "xinh-dep", code: "XH", name: "XINGHUI VIP", badges: ["Order"], tags: [], note: "Hàng order theo yêu cầu", packages: [["1 tháng", "195k"]] },
+      { id: "beautycam", cat: "xinh-dep", code: "BC", name: "BEAUTY CAM VIP", badges: ["1 thiết bị"], tags: [], note: "Làm đẹp & chụp ảnh", packages: [["1 tháng", "80k"], ["3 tháng", "160k"]] },
+      { id: "capcut", cat: "chinh-sua", code: "CC", name: "CAPCUT PRO", badges: ["Cá nhân / Team"], tags: ["PRIVATE"], note: "Hỗ trợ Laptop & ĐT", packages: [["29–30 ngày CÁ NHÂN", "95k"], ["3 tháng TEAM", "260k"]] },
+      { id: "vsco", cat: "chinh-sua", code: "VS", name: "VSCO", badges: ["1 thiết bị"], tags: [], note: "Mở khóa bộ màu", packages: [["1 năm", "100k"]] },
+      { id: "canva", cat: "hoc-tap", code: "CV", name: "CANVA EDU", badges: ["Chính chủ"], tags: ["CHINH_CHU"], note: "Nâng Gmail chính chủ", packages: [["1 tháng", "15k"], ["3 tháng", "35k"], ["6 tháng", "45k"], ["1 năm", "65k"]] },
+      { id: "duolingo", cat: "hoc-tap", code: "DL", name: "SUPER DUOLINGO", badges: ["Chính chủ"], tags: ["CHINH_CHU"], note: "Cần cấp TK/MK", packages: [["1 tháng", "65k"], ["1 năm", "265k"]] }
+    ];
 
-            <div>
-                <span class="px-3 py-0.5 rounded-full bg-mintSoft border border-ink text-[10px] font-bold">
-                    🔒 Đã mã hóa & bảo mật thông tin khách
-                </span>
-                <h3 class="font-display font-bold text-lg text-ink mt-2">
-                    Chuyển khoản thành công! 🎉
-                </h3>
-                <p class="text-xs font-bold text-inkLight mt-1 leading-relaxed">
-                    Đơn hàng của bạn đã được gửi về hệ thống. Vui lòng bấm nút bên dưới để nhắn tin qua <strong>Facebook chính thức</strong> của shop và nhận tài khoản ngay nhé!
-                </p>
-            </div>
+    const state = {
+      tag: "ALL",
+      open: new Set(["meitu"]),
+      subTabs: {},
+      billBase64: "",
+      billMime: "image/jpeg",
+      ytPlayer: null,
+      ytReady: false,
+      objectUrl: "",
+      lastMsg: "",
+      theme: localStorage.getItem("navip_theme_v2") || "rose",
+      webhook: localStorage.getItem("navip_webhook_v2") || DEFAULT_WEBHOOK,
+      audioUrl: localStorage.getItem("navip_audio_v2") || DEFAULT_AUDIO,
+      bank: JSON.parse(localStorage.getItem("navip_bank_v2") || JSON.stringify({ name: "MB Bank", acc: "0987654321", owner: "NAVIP SHOP", fb: DEFAULT_FB })),
+      images: JSON.parse(localStorage.getItem("navip_img_v2") || "{}"),
+      bills: JSON.parse(localStorage.getItem("navip_bills_v2") || "[]"),
+      orders: JSON.parse(localStorage.getItem("navip_orders_v2") || "[]"),
+      stats: JSON.parse(localStorage.getItem("navip_stats_v2") || '{"open":0,"copy":0,"qr":0,"ck":0,"done":0}'),
+      logs: JSON.parse(localStorage.getItem("navip_logs_v2") || "[]")
+    };
 
-            <div id="modal-order-summary" class="bg-[#FFF5F8] border border-ink rounded-2xl p-3 text-left text-[11px] font-bold space-y-1">
-                <!-- Hiển thị tóm tắt đơn hàng đã che thông tin nhạy cảm -->
-            </div>
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-6");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add("opacity-0", "translate-y-6"), 2600);
+    }
 
-            <div class="space-y-2 pt-1">
-                <a id="modal-fb-receive-btn" href="https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" 
-                   class="btn-press block w-full py-2.5 px-4 rounded-2xl bg-pinkMain line-shadow-sm font-display font-bold text-xs sm:text-sm text-ink">
-                    💌 Nhắn Facebook Shop Lấy Acc Ngay →
-                </a>
-                <button type="button" onclick="copyLastPlainOrderMsg()" 
-                    class="btn-press w-full py-2 px-4 rounded-2xl bg-mintSoft border border-ink text-xs font-bold text-ink">
-                    📋 Copy lại nội dung đơn để dán tin nhắn
-                </button>
-            </div>
-        </div>
-    </div>
+    function mask(s) {
+      const t = (s || "").trim();
+      if (!t) return "Ẩn";
+      return t.length <= 2 ? t[0] + "*" : t.slice(0, 2) + "***" + t.slice(-1);
+    }
 
-    <!-- Custom Toast Thông Báo (Không dùng alert) -->
-    <div id="toast-popup" class="fixed bottom-4 left-4 z-50 transform translate-y-28 opacity-0 transition-all duration-300 max-w-xs w-full bg-white line-shadow rounded-2xl p-3.5 flex items-start space-x-2.5">
-        <span id="toast-emoji" class="text-xl">🎀</span>
-        <div class="flex-1">
-            <div id="toast-head" class="font-display font-bold text-xs text-pink-600">NAVIP.com</div>
-            <div id="toast-body" class="text-[11px] font-bold text-ink mt-0.5 leading-snug">Nội dung</div>
-        </div>
-    </div>
+    function copyText(t) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = t;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      toast("Đã copy!");
+    }
 
-    <script>
-        // =========================================================================
-        // 1. CẤU HÌNH WEBHOOK, NHẠC NỀN & DỮ LIỆU MENU CHUẨN TỪ FILE GỐC
-        // =========================================================================
-        const DEFAULT_WEBHOOK = "https://script.google.com/macros/s/AKfycbyr0zgdA6rDLMbxNsUEx36SMYkbIDOMfBO8BZ-MpwdkUCtwi8YdSdlkOY5RcTEBg4ZtSg/exec";
-        const SHOP_FB_URL = "https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr";
-        const DEFAULT_MUSIC_URL = "https://youtu.be/akgZBfXeNGQ";
+    function setTheme(mode) {
+      state.theme = mode;
+      localStorage.setItem("navip_theme_v2", mode);
+      document.body.classList.remove("theme-night", "theme-butter");
+      if (mode === "night") document.body.classList.add("theme-night");
+      if (mode === "butter") document.body.classList.add("theme-butter");
+      document.getElementById("theme-select").value = mode;
+    }
 
-        const APPS_DATA = [
-            {
-                id: "meitu",
-                category: "xinh-dep",
-                iconText: "M",
-                iconBg: "bg-pinkSoft",
-                name: "MEITU SVIP (VIP+)",
-                badges: ["SVIP • Dùng riêng"],
-                tags: ["SVIP", "PRIVATE"],
-                note: "Gói Meitu có acc sau 1–24h",
-                hasTabs: false,
-                packages: [
-                    { label: "6–7 ngày", price: "25k" },
-                    { label: "12–14 ngày", price: "45k" },
-                    { label: "28–30 ngày", price: "70k" },
-                    { label: "2 tháng", price: "135k" },
-                    { label: "3 tháng", price: "175k" },
-                    { label: "1 năm", price: "435k" },
-                    { label: "7 ngày DÙNG RIÊNG (3 thiết bị)", price: "65k", highlight: true },
-                    { label: "1 tháng DÙNG RIÊNG (3 thiết bị)", price: "175k", highlight: true }
-                ]
-            },
-            {
-                id: "wink",
-                category: "xinh-dep",
-                iconText: "W",
-                iconBg: "bg-mintSoft",
-                name: "WINK SVIP & VIP",
-                badges: ["VIP / SVIP"],
-                tags: ["SVIP"],
-                note: "Chọn tab VIP (chỉ iOS) hoặc SVIP (iOS / PC)",
-                hasTabs: true,
-                tabs: {
-                    VIP: [
-                        { label: "1 tháng (chỉ dành cho iOS)", price: "95k" },
-                        { label: "1 năm (chỉ dành cho iOS)", price: "500k" }
-                    ],
-                    SVIP: [
-                        { label: "28–30 ngày (iOS / PC)", price: "110k" },
-                        { label: "1 năm (iOS / PC)", price: "780k" }
-                    ]
+    function applyBank() {
+      const fb = state.bank.fb || DEFAULT_FB;
+      document.getElementById("bank-name").textContent = state.bank.name || "MB Bank";
+      document.getElementById("bank-acc").textContent = state.bank.acc || "0987654321";
+      document.getElementById("bank-owner").textContent = state.bank.owner || "NAVIP SHOP";
+      ["header-fb-link", "bill-fb-link", "done-fb-btn"].forEach(id => {
+        const a = document.getElementById(id);
+        if (a) a.href = fb;
+      });
+    }
+
+    function applyImages() {
+      const banner = document.getElementById("banner-box");
+      if (banner) {
+        if (state.images.banner) {
+          banner.style.backgroundImage = `url('${state.images.banner}')`;
+          banner.style.backgroundSize = "cover";
+          banner.style.backgroundPosition = "center";
+        } else {
+          banner.style.backgroundImage = "";
+        }
+      }
+      document.getElementById("qr-img").src = state.images.qr || DEFAULT_QR;
+      const mascot = document.getElementById("mascot-img");
+      if (state.images.mascot) {
+        mascot.src = state.images.mascot;
+        mascot.classList.remove("hidden");
+        document.getElementById("mascot-badge").textContent = "🐰 Đã đổi mascot";
+      } else {
+        mascot.src = "";
+        mascot.classList.add("hidden");
+        document.getElementById("mascot-badge").textContent = "🐰 Đổi mascot";
+      }
+    }
+
+    function uploadSlotImage(e, slot) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        state.images[slot] = ev.target.result;
+        try { localStorage.setItem("navip_img_v2", JSON.stringify(state.images)); } catch (_) {}
+        applyImages();
+        toast("Đã cập nhật ảnh!");
+      };
+      r.readAsDataURL(f);
+    }
+
+    function resetSlotImage(slot) {
+      delete state.images[slot];
+      try { localStorage.setItem("navip_img_v2", JSON.stringify(state.images)); } catch (_) {}
+      applyImages();
+      toast("Đã khôi phục mặc định!");
+    }
+
+    function ytId(url) {
+      const m = (url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function toggleMusicDrawer() {
+      document.getElementById("music-drawer").classList.toggle("hidden");
+    }
+
+    function setAudioVolume(v) {
+      const num = Number(v);
+      document.getElementById("bgm-audio").volume = num;
+      if (state.ytPlayer && typeof state.ytPlayer.setVolume === "function") {
+        state.ytPlayer.setVolume(Math.round(num * 100));
+      }
+    }
+
+    function loadAudioSource(url, autoplay) {
+      const audio = document.getElementById("bgm-audio");
+      const id = ytId(url);
+      if (id) {
+        audio.pause();
+        document.getElementById("music-source-label").textContent = "YT: " + id;
+        const initPlayer = () => {
+          const vol = Math.round(Number(document.getElementById("music-volume").value) * 100);
+          if (state.ytPlayer && typeof state.ytPlayer.loadVideoById === "function") {
+            state.ytPlayer.loadVideoById(id);
+            state.ytPlayer.setVolume(vol);
+            if (autoplay) state.ytPlayer.playVideo();
+          } else {
+            state.ytPlayer = new YT.Player("yt-bgm-host", {
+              width: "1", height: "1", videoId: id,
+              playerVars: { autoplay: autoplay ? 1 : 0, loop: 1, playlist: id, playsinline: 1 },
+              events: {
+                onReady: ev => { ev.target.setVolume(vol); if (autoplay) ev.target.playVideo(); },
+                onError: () => {
+                  document.getElementById("music-help").textContent = "Video YouTube chặn nhúng. Hãy đặt bgm.mp3 cạnh index.html hoặc chọn file nhạc.";
+                  document.getElementById("music-btn").textContent = "🎵 Nhạc: Tắt";
                 }
-            },
-            {
-                id: "xingtu",
-                category: "xinh-dep",
-                iconText: "X",
-                iconBg: "bg-mintMain",
-                name: "XINGTU",
-                badges: ["VIP / SVIP • Chính chủ"],
-                tags: ["SVIP", "CHINH_CHU"],
-                note: "Gói Xingtu có acc sau 15p",
-                hasTabs: true,
-                tabs: {
-                    VIP: [
-                        { label: "1 ngày", price: "25k" },
-                        { label: "28–30 ngày", price: "80k" }
-                    ],
-                    SVIP: [
-                        { label: "1 ngày", price: "35k" },
-                        { label: "7 ngày", price: "80k" },
-                        { label: "28/30 ngày", price: "105k" },
-                        { label: "1 tháng (Nâng chính chủ)", price: "185k", highlight: true },
-                        { label: "1 năm (Nâng chính chủ)", price: "810k", highlight: true }
-                    ]
-                }
-            },
-            {
-                id: "hypic",
-                category: "xinh-dep",
-                iconText: "H",
-                iconBg: "bg-[#FFFDF5]",
-                name: "HYPIC PRO",
-                badges: ["1 thiết bị"],
-                tags: [],
-                note: "Mặc định dùng cho 1 thiết bị",
-                hasTabs: false,
-                packages: [
-                    { label: "7 tháng", price: "260k" }
-                ]
-            },
-            {
-                id: "xinghui",
-                category: "xinh-dep",
-                iconText: "XH",
-                iconBg: "bg-pinkSoft",
-                name: "XINGHUI VIP (hàng order)",
-                badges: ["Order"],
-                tags: [],
-                note: "Hàng order theo yêu cầu",
-                hasTabs: false,
-                packages: [
-                    { label: "1 tháng", price: "195k" }
-                ]
-            },
-            {
-                id: "beautycam",
-                category: "xinh-dep",
-                iconText: "BC",
-                iconBg: "bg-[#FFFDF5]",
-                name: "BEAUTY CAM VIP",
-                badges: ["1 thiết bị"],
-                tags: [],
-                note: "Làm đẹp & chụp ảnh sắc nét",
-                hasTabs: false,
-                packages: [
-                    { label: "1 tháng", price: "80k" },
-                    { label: "3 tháng", price: "160k" }
-                ]
-            },
-            {
-                id: "capcut",
-                category: "chinh-sua",
-                iconText: "CC",
-                iconBg: "bg-mintSoft",
-                name: "CAPCUT PRO",
-                badges: ["Cá nhân / Team"],
-                tags: ["PRIVATE"],
-                note: "Hỗ trợ trên cả Laptop / Điện thoại",
-                hasTabs: false,
-                packages: [
-                    { label: "29–30 ngày (laptop/đt) - CÁ NHÂN", price: "95k" },
-                    { label: "3 tháng - TEAM", price: "260k" }
-                ]
-            },
-            {
-                id: "vsco",
-                category: "chinh-sua",
-                iconText: "VS",
-                iconBg: "bg-mintSoft",
-                name: "VSCO",
-                badges: ["1 thiết bị"],
-                tags: [],
-                note: "Mở khóa toàn bộ màu phim nghệ thuật",
-                hasTabs: false,
-                packages: [
-                    { label: "1 năm", price: "100k" }
-                ]
-            },
-            {
-                id: "canva",
-                category: "hoc-tap",
-                iconText: "CV",
-                iconBg: "bg-mintSoft",
-                name: "CANVA EDU (nâng cấp gmail chính chủ)",
-                badges: ["Chính chủ"],
-                tags: ["CHINH_CHU"],
-                note: "Nâng trực tiếp trên Gmail chính chủ của bạn",
-                hasTabs: false,
-                packages: [
-                    { label: "1 tháng", price: "15k" },
-                    { label: "3 tháng", price: "35k" },
-                    { label: "6 tháng", price: "45k" },
-                    { label: "1 năm", price: "65k" }
-                ]
-            },
-            {
-                id: "duolingo",
-                category: "hoc-tap",
-                iconText: "DL",
-                iconBg: "bg-pinkSoft",
-                name: "SUPER DUOLINGO (cần cấp tk/mk)",
-                badges: ["1 thiết bị"],
-                tags: ["CHINH_CHU"],
-                note: "Học ngoại ngữ không giới hạn trái tim",
-                hasTabs: false,
-                packages: [
-                    { label: "1 tháng", price: "65k" },
-                    { label: "1 năm", price: "265k" }
-                ]
-            }
-        ];
-
-        // =========================================================================
-        // 2. BIẾN TRẠNG THÁI & KHỞI TẠO TRANG
-        // =========================================================================
-        let activeQuickTag = "ALL";
-        let openAppIds = new Set();
-        let selectedAppSubTabs = {};
-        let attachedBillBase64 = null;
-        let attachedBillMime = "image/jpeg";
-        let attachedBillName = "";
-        let lastPlainOrderMsg = "";
-        let ytPlayer = null, ytReady = false, musicMode = "youtube", isMusicPlaying = false, objectAudioUrl = "";
-
-        let appStats = JSON.parse(localStorage.getItem("navip_stats") || '{"openOrder":0,"copyFb":0,"viewQr":0,"confirmCk":0,"completedOrders":0}');
-        let activityLogs = JSON.parse(localStorage.getItem("navip_logs") || "[]");
-        let ckHistory = JSON.parse(localStorage.getItem("navip_ck_history") || "[]");
-        let billGallery = JSON.parse(localStorage.getItem("navip_bill_gallery") || "[]");
-        let customImages = JSON.parse(localStorage.getItem("navip_custom_images") || "{}");
-        let bankConfig = JSON.parse(localStorage.getItem("navip_bank_config") || JSON.stringify({
-            bankName: "MB Bank",
-            account: "0987654321",
-            owner: "NAVIP SHOP",
-            fbUrl: SHOP_FB_URL
-        }));
-
-        window.onload = function() {
-            const savedWebhook = localStorage.getItem("navip_webhook");
-            if (savedWebhook) {
-                document.getElementById("webhook-url-input").value = savedWebhook;
-            }
-            if (localStorage.getItem("navip_theme") === "dark") {
-                document.body.classList.add("dark-kawaii");
-                document.getElementById("theme-toggle-btn").textContent = "🌙 Tối";
-            }
-            applyBankConfigToUI();
-            const musicUrl = localStorage.getItem("navip_music_url") || DEFAULT_MUSIC_URL;
-            document.getElementById("music-url-input").value = musicUrl;
-            prepareMusicUrl(musicUrl, false);
-            applySavedCustomImages();
-            renderCatalog();
-            renderBillGallery();
-            renderLocalCkHistory();
-            renderStatsAndLogs();
+              }
+            });
+          }
         };
-
-        function applyBankConfigToUI() {
-            const fb = bankConfig.fbUrl || SHOP_FB_URL;
-            document.getElementById("bank-name-display").textContent = bankConfig.bankName || "MB Bank";
-            document.getElementById("bank-acc-display").textContent = bankConfig.account || "0987654321";
-            document.getElementById("bank-owner-display").textContent = bankConfig.owner || "NAVIP SHOP";
-            document.getElementById("top-fb-link").href = fb;
-            document.getElementById("fb-shop-link-btn").href = fb;
-            document.getElementById("modal-fb-receive-btn").href = fb;
+        if (state.ytReady && window.YT) initPlayer();
+        else {
+          window.onYouTubeIframeAPIReady = () => { state.ytReady = true; initPlayer(); };
+          if (!document.getElementById("yt-api")) {
+            const s = document.createElement("script");
+            s.id = "yt-api";
+            s.src = "https://www.youtube.com/iframe_api";
+            document.head.appendChild(s);
+          }
         }
+        return;
+      }
 
-        // =========================================================================
-        // 2B. NHẠC NỀN YOUTUBE / MP3 / FILE TỪ MÁY
-        // =========================================================================
-        function extractYouTubeId(url) {
-            const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
-            return m ? m[1] : "";
-        }
-        function ensureYouTubeApi(cb) {
-            if (ytReady && window.YT && window.YT.Player) { cb(); return; }
-            const prev = window.onYouTubeIframeAPIReady;
-            window.onYouTubeIframeAPIReady = function () { ytReady = true; if (typeof prev === "function") prev(); cb(); };
-            if (!document.getElementById("yt-iframe-api")) {
-                const tag = document.createElement("script");
-                tag.id = "yt-iframe-api";
-                tag.src = "https://www.youtube.com/iframe_api";
-                document.head.appendChild(tag);
-            }
-        }
-        function setMusicNote(text) {
-            const el = document.getElementById("music-status-note");
-            if (el) el.textContent = text;
-        }
-        function prepareMusicUrl(url, shouldPlay) {
-            const ytId = extractYouTubeId(url);
-            const audio = document.getElementById("bgm-audio");
-            if (ytId) {
-                musicMode = "youtube";
-                audio.pause();
-                document.getElementById("music-name-label").textContent = "YouTube: " + ytId;
-                ensureYouTubeApi(() => {
-                    const vol = Math.round(Number(document.getElementById("music-volume").value || 0.45) * 100);
-                    if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
-                        if (shouldPlay) ytPlayer.loadVideoById({ videoId: ytId });
-                        else ytPlayer.cueVideoById({ videoId: ytId });
-                        ytPlayer.setVolume(vol);
-                    } else {
-                        ytPlayer = new YT.Player("yt-bgm-player", {
-                            height: "1", width: "1", videoId: ytId,
-                            playerVars: { autoplay: shouldPlay ? 1 : 0, loop: 1, playlist: ytId },
-                            events: {
-                                onReady: (e) => { e.target.setVolume(vol); if (shouldPlay) e.target.playVideo(); },
-                                onError: (e) => {
-                                    isMusicPlaying = false;
-                                    document.getElementById("music-toggle-btn").textContent = "🎵 Nhạc: Tắt";
-                                    setMusicNote(`Video YouTube không phát được (mã ${e.data}). Hãy thử link khác hoặc file MP3.`);
-                                    showToast("Lỗi YouTube", "Video này có thể chặn nhúng trên web.");
-                                },
-                                onStateChange: (e) => {
-                                    isMusicPlaying = e.data === YT.PlayerState.PLAYING;
-                                    document.getElementById("music-toggle-btn").textContent = isMusicPlaying ? "🎵 Nhạc: Bật" : "🎵 Nhạc: Tắt";
-                                }
-                            }
-                        });
-                    }
-                });
-                return;
-            }
-            musicMode = "audio";
-            if (ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
-            audio.src = url;
-            document.getElementById("music-name-label").textContent = url.split("/").pop() || "Link nhạc";
-            if (shouldPlay) {
-                audio.play().then(() => {
-                    isMusicPlaying = true;
-                    document.getElementById("music-toggle-btn").textContent = "🎵 Nhạc: Bật";
-                }).catch(() => {
-                    setMusicNote("Không tự phát được link nhạc này. Kiểm tra lại URL MP3/OGG.");
-                });
-            }
-        }
-        function resetDefaultMusic() {
-            localStorage.removeItem("navip_music_url");
-            document.getElementById("music-url-input").value = DEFAULT_MUSIC_URL;
-            prepareMusicUrl(DEFAULT_MUSIC_URL, true);
-            showToast("Nhạc nền", "Đã khôi phục link YouTube mặc định.");
-        }
-        function toggleMusicPanel() { document.getElementById("music-panel").classList.toggle("hidden"); }
-        function setMusicVolume(v) {
-            const num = Number(v);
-            document.getElementById("bgm-audio").volume = num;
-            if (ytPlayer && typeof ytPlayer.setVolume === "function") ytPlayer.setVolume(Math.round(num * 100));
-        }
-        function applyMusicUrl() {
-            const url = document.getElementById("music-url-input").value.trim();
-            if (!url) return;
-            localStorage.setItem("navip_music_url", url);
-            prepareMusicUrl(url, true);
-        }
-        function handleMusicFile(e) {
-            const f = e.target.files[0]; if (!f) return;
-            musicMode = "audio";
-            if (ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
-            if (objectAudioUrl) URL.revokeObjectURL(objectAudioUrl);
-            objectAudioUrl = URL.createObjectURL(f);
-            const audio = document.getElementById("bgm-audio");
-            audio.src = objectAudioUrl;
-            document.getElementById("music-name-label").textContent = f.name;
-            audio.play().then(() => {
-                isMusicPlaying = true;
-                document.getElementById("music-toggle-btn").textContent = "🎵 Nhạc: Bật";
-                setMusicNote("Đang phát file từ máy (chỉ lưu trong phiên hiện tại).");
-            }).catch(() => {});
-        }
-        function toggleMusicPlay() {
-            const btn = document.getElementById("music-toggle-btn");
-            const audio = document.getElementById("bgm-audio");
-            if (musicMode === "youtube") {
-                if (!ytPlayer || typeof ytPlayer.playVideo !== "function") {
-                    prepareMusicUrl(document.getElementById("music-url-input").value.trim() || DEFAULT_MUSIC_URL, true);
-                    btn.textContent = "🎵 Nhạc: Bật";
-                    return;
-                }
-                if (isMusicPlaying) { ytPlayer.pauseVideo(); isMusicPlaying = false; btn.textContent = "🎵 Nhạc: Tắt"; }
-                else { ytPlayer.playVideo(); isMusicPlaying = true; btn.textContent = "🎵 Nhạc: Bật"; }
-                return;
-            }
-            if (!audio.src) { toggleMusicPanel(); return; }
-            if (audio.paused) audio.play().then(() => btn.textContent = "🎵 Nhạc: Bật").catch(() => {});
-            else { audio.pause(); btn.textContent = "🎵 Nhạc: Tắt"; }
-        }
+      if (state.ytPlayer && typeof state.ytPlayer.pauseVideo === "function") state.ytPlayer.pauseVideo();
+      audio.src = url;
+      document.getElementById("music-source-label").textContent = url.split("/").pop() || "Audio";
+      if (autoplay) {
+        audio.play().then(() => {
+          document.getElementById("music-btn").textContent = "🎵 Nhạc: Bật";
+        }).catch(() => {
+          document.getElementById("music-help").textContent = "Không tìm thấy file nhạc mặc định. Bấm 📁 Chọn file nhạc để test.";
+        });
+      }
+    }
 
-        // =========================================================================
-        // 3. CHUYỂN ĐỔI SÁNG / TỐI & ĐỔI HÌNH ẢNH TÙY Ý
-        // =========================================================================
-        function toggleThemeMode() {
-            const isDark = document.body.classList.toggle("dark-kawaii");
-            const btn = document.getElementById("theme-toggle-btn");
-            btn.textContent = isDark ? "🌙 Tối" : "☀️ Sáng";
-            localStorage.setItem("navip_theme", isDark ? "dark" : "light");
-            showToast(isDark ? "Chế độ Đêm Mộng Mơ 🌙" : "Chế độ Ngày Hồng Dâu ☀️", "Đã chuyển đổi hiệu ứng sáng tối thành công!");
-        }
+    function toggleMusic() {
+      const btn = document.getElementById("music-btn");
+      const audio = document.getElementById("bgm-audio");
+      const id = ytId(state.audioUrl);
+      if (id) {
+        if (!state.ytPlayer) { loadAudioSource(state.audioUrl, true); btn.textContent = "🎵 Nhạc: Bật"; return; }
+        const st = state.ytPlayer.getPlayerState ? state.ytPlayer.getPlayerState() : -1;
+        if (st === 1) { state.ytPlayer.pauseVideo(); btn.textContent = "🎵 Nhạc: Tắt"; }
+        else { state.ytPlayer.playVideo(); btn.textContent = "🎵 Nhạc: Bật"; }
+        return;
+      }
+      if (!audio.src) audio.src = state.audioUrl || DEFAULT_AUDIO;
+      if (audio.paused) {
+        audio.play().then(() => { btn.textContent = "🎵 Nhạc: Bật"; }).catch(() => {
+          toggleMusicDrawer();
+          toast("Chưa có file bgm.mp3 — chọn nhạc từ máy nhé!");
+        });
+      } else {
+        audio.pause();
+        btn.textContent = "🎵 Nhạc: Tắt";
+      }
+    }
 
-        function changeMascotImage(event, slotKey) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                customImages["mascot_" + slotKey] = e.target.result;
-                localStorage.setItem("navip_custom_images", JSON.stringify(customImages));
-                applySavedCustomImages();
-                showToast("Đã đổi ảnh Mascot! 🐰", "Ảnh mới đã được lưu tự động trên trình duyệt.");
-            };
-            reader.readAsDataURL(file);
-        }
+    function applyMusicInput() {
+      const u = document.getElementById("music-url-input").value.trim();
+      if (!u) return;
+      state.audioUrl = u;
+      localStorage.setItem("navip_audio_v2", u);
+      loadAudioSource(u, true);
+      document.getElementById("music-btn").textContent = "🎵 Nhạc: Bật";
+    }
 
-        function changeBannerBackground(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                customImages.bannerBg = e.target.result;
-                localStorage.setItem("navip_custom_images", JSON.stringify(customImages));
-                applySavedCustomImages();
-                showToast("Đã đổi nền Banner! 🖼️", "Banner mới đã được áp dụng.");
-            };
-            reader.readAsDataURL(file);
-        }
+    function useDefaultAudio() {
+      state.audioUrl = DEFAULT_AUDIO;
+      localStorage.removeItem("navip_audio_v2");
+      document.getElementById("music-url-input").value = DEFAULT_YT;
+      loadAudioSource(DEFAULT_AUDIO, true);
+      toast("Đã chuyển về ./bgm.mp3");
+    }
 
-        function applySavedCustomImages() {
-            ["xinhdep", "quyenloi", "luuy", "fbbill"].forEach(slotKey => {
-                const savedSrc = customImages["mascot_" + slotKey];
-                const container = document.getElementById("mascot-slot-" + slotKey);
-                if (savedSrc && container) {
-                    container.innerHTML = `<img src="${savedSrc}" alt="Mascot" class="w-full h-full object-cover rounded-full border-2 border-ink">`;
-                }
-            });
+    function pickLocalAudio(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+      state.objectUrl = URL.createObjectURL(f);
+      if (state.ytPlayer && typeof state.ytPlayer.pauseVideo === "function") state.ytPlayer.pauseVideo();
+      const audio = document.getElementById("bgm-audio");
+      audio.src = state.objectUrl;
+      audio.play().then(() => {
+        document.getElementById("music-source-label").textContent = f.name;
+        document.getElementById("music-btn").textContent = "🎵 Nhạc: Bật";
+      }).catch(() => {});
+    }
 
-            if (customImages.bannerBg) {
-                const banner = document.getElementById("hero-banner-box");
-                if (banner) {
-                    banner.style.backgroundImage = `url('${customImages.bannerBg}')`;
-                }
-            }
+    function openTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const active = b.dataset.nav === tab;
+        b.classList.toggle("bg-[var(--accent)]", active);
+        b.classList.toggle("border", active);
+        b.classList.toggle("border-[var(--ink)]", active);
+      });
+      ["view-menu", "view-quyen-loi", "view-luu-y", "view-fb-bill", "view-chuyen-khoan", "view-bao-cao"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      if (["xinh-dep", "chinh-sua", "hoc-tap"].includes(tab)) {
+        document.getElementById("view-menu").classList.remove("hidden");
+        document.getElementById("cat-" + tab).scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        document.getElementById("view-" + tab).classList.remove("hidden");
+        if (tab === "chuyen-khoan") addStat("qr", "Xem tab Chuyển khoản");
+      }
+    }
 
-            if (customImages.qrImage) {
-                const qrImg = document.getElementById("ck-qr-image");
-                if (qrImg) {
-                    qrImg.src = customImages.qrImage;
-                    qrImg.style.display = "block";
-                    document.getElementById("qr-fallback-text").classList.add("hidden");
-                }
-            }
-        }
+    function switchBenefit(w) {
+      document.getElementById("benefit-wink").classList.toggle("hidden", w !== "wink");
+      document.getElementById("benefit-meitu").classList.toggle("hidden", w !== "meitu");
+      document.getElementById("tab-wink").className = `neo-btn py-2 rounded-2xl ${w === "wink" ? "bg-[var(--accent)]" : "bg-[var(--soft)]"}`;
+      document.getElementById("tab-meitu").className = `neo-btn py-2 rounded-2xl ${w === "meitu" ? "bg-[var(--accent)]" : "bg-[var(--soft)]"}`;
+    }
 
-        function resetCustomImages() {
-            customImages = {};
-            localStorage.removeItem("navip_custom_images");
-            showToast("Đã đặt lại ảnh gốc! 🔄", "Tải lại trang để khôi phục toàn bộ Mascot Thỏ Hồng mặc định.");
-            setTimeout(() => location.reload(), 900);
-        }
+    function setTag(t) {
+      state.tag = t;
+      document.querySelectorAll(".tag-btn").forEach(b => {
+        b.className = `tag-btn px-3 py-0.5 rounded-full border border-[var(--ink)] ${b.dataset.tag === t ? "bg-[var(--accent)]" : "bg-[var(--card)]"}`;
+      });
+      renderApps();
+    }
 
-        // =========================================================================
-        // 4. ĐIỀU HƯỚNG 8 TAB CHÍNH & TAB PHỤ QUYỀN LỢI
-        // =========================================================================
-        function switchMainTab(tabName) {
-            document.querySelectorAll(".nav-tab-btn").forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.classList.add("bg-pinkMain", "border", "border-ink", "shadow-sm");
-                    btn.classList.remove("hover:bg-pinkSoft/60");
-                } else {
-                    btn.classList.remove("bg-pinkMain", "border", "border-ink", "shadow-sm");
-                    btn.classList.add("hover:bg-pinkSoft/60");
-                }
-            });
+    function resetFilters() {
+      document.getElementById("search-box").value = "";
+      setTag("ALL");
+    }
 
-            const views = ["view-menu", "view-quyen-loi", "view-luu-y", "view-fb-bill", "view-chuyen-khoan", "view-bao-cao"];
-            views.forEach(v => document.getElementById(v).classList.add("hidden"));
+    function toggleApp(id) {
+      state.open.has(id) ? state.open.delete(id) : state.open.add(id);
+      renderApps();
+    }
 
-            if (tabName === "xinh-dep" || tabName === "chinh-sua" || tabName === "hoc-tap") {
-                document.getElementById("view-menu").classList.remove("hidden");
-                const targetGroup = document.getElementById("group-" + tabName);
-                if (targetGroup && tabName !== "xinh-dep") {
-                    targetGroup.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-            } else {
-                document.getElementById("view-" + tabName).classList.remove("hidden");
-                if (tabName === "chuyen-khoan") {
-                    incrementStat("viewQr", "Mở tab Chuyển khoản / Xem QR");
-                }
-            }
-        }
+    function setSubTab(id, tab, ev) {
+      ev.stopPropagation();
+      state.subTabs[id] = tab;
+      renderApps();
+    }
 
-        function switchBenefitSubTab(sub) {
-            const btnWink = document.getElementById("btn-benefit-wink");
-            const btnMeitu = document.getElementById("btn-benefit-meitu");
-            const panelWink = document.getElementById("benefit-panel-wink");
-            const panelMeitu = document.getElementById("benefit-panel-meitu");
+    function renderApps() {
+      const q = document.getElementById("search-box").value.trim().toLowerCase();
+      const map = { "xinh-dep": "list-xinh-dep", "chinh-sua": "list-chinh-sua", "hoc-tap": "list-hoc-tap" };
+      Object.values(map).forEach(id => document.getElementById(id).innerHTML = "");
 
-            if (sub === "wink") {
-                btnWink.classList.replace("bg-pinkSoft", "bg-pinkMain");
-                btnMeitu.classList.replace("bg-pinkMain", "bg-pinkSoft");
-                panelWink.classList.remove("hidden");
-                panelMeitu.classList.add("hidden");
-            } else {
-                btnMeitu.classList.replace("bg-pinkSoft", "bg-pinkMain");
-                btnWink.classList.replace("bg-pinkMain", "bg-pinkSoft");
-                panelMeitu.classList.remove("hidden");
-                panelWink.classList.add("hidden");
-            }
-        }
+      APPS.forEach(app => {
+        if (state.tag !== "ALL" && !app.tags.includes(state.tag)) return;
+        const allPkgs = app.tabs ? [...app.tabs.VIP, ...app.tabs.SVIP] : app.packages;
+        if (q && !app.name.toLowerCase().includes(q) && !allPkgs.some(p => p[0].toLowerCase().includes(q))) return;
 
-        // =========================================================================
-        // 5. RENDER DANH SÁCH APP DẠNG ACCORDION & BỘ LỌC TÌM KIẾM
-        // =========================================================================
-        function setQuickTag(tag) {
-            activeQuickTag = tag;
-            document.querySelectorAll(".qtag-btn").forEach(btn => {
-                if (btn.dataset.qtag === tag) {
-                    btn.classList.remove("bg-white", "hover:bg-pinkSoft");
-                    btn.classList.add("bg-pinkMain");
-                } else {
-                    btn.classList.remove("bg-pinkMain");
-                    btn.classList.add("bg-white", "hover:bg-pinkSoft");
-                }
-            });
-            renderCatalog();
-        }
-
-        function applyCatalogFilter() {
-            renderCatalog();
-        }
-
-        function resetCatalogFilter() {
-            document.getElementById("search-input").value = "";
-            setQuickTag("ALL");
-        }
-
-        function toggleAppAccordion(appId) {
-            if (openAppIds.has(appId)) {
-                openAppIds.delete(appId);
-            } else {
-                openAppIds.add(appId);
-            }
-            renderCatalog();
-        }
-
-        function selectAppSubTab(appId, subTabName, event) {
-            event.stopPropagation();
-            selectedAppSubTabs[appId] = subTabName;
-            renderCatalog();
-        }
-
-        function renderCatalog() {
-            const keyword = document.getElementById("search-input").value.trim().toLowerCase();
-            const containers = {
-                "xinh-dep": document.getElementById("accordion-xinh-dep"),
-                "chinh-sua": document.getElementById("accordion-chinh-sua"),
-                "hoc-tap": document.getElementById("accordion-hoc-tap")
-            };
-
-            Object.values(containers).forEach(c => c.innerHTML = "");
-
-            APPS_DATA.forEach(app => {
-                if (activeQuickTag !== "ALL" && !app.tags.includes(activeQuickTag)) return;
-
-                if (keyword) {
-                    const matchName = app.name.toLowerCase().includes(keyword);
-                    const matchBadges = app.badges.some(b => b.toLowerCase().includes(keyword));
-                    let matchPkg = false;
-                    if (app.hasTabs) {
-                        matchPkg = [...app.tabs.VIP, ...app.tabs.SVIP].some(p => p.label.toLowerCase().includes(keyword));
-                    } else {
-                        matchPkg = app.packages.some(p => p.label.toLowerCase().includes(keyword));
-                    }
-                    if (!matchName && !matchBadges && !matchPkg) return;
-                }
-
-                const isOpen = openAppIds.has(app.id) || keyword.length > 0;
-                const card = document.createElement("div");
-                card.className = "bg-white line-shadow-sm rounded-2xl corner-tape overflow-hidden transition";
-
-                const badgesHtml = app.badges.map(b => `
-                    <span class="px-2.5 py-0.5 rounded-full bg-mintSoft border border-ink text-[10px] font-bold">
-                        ${b}
-                    </span>
-                `).join("");
-
-                let bodyHtml = "";
-                if (isOpen) {
-                    if (app.hasTabs) {
-                        const activeSub = selectedAppSubTabs[app.id] || null;
-                        const pkgsToRender = activeSub ? app.tabs[activeSub] : [];
-
-                        bodyHtml = `
-                            <div class="bg-[#FFFDF5] border-t border-ink p-3.5 space-y-2.5">
-                                <div class="text-[11px] font-bold text-inkLight">Bấm chọn tab VIP hoặc SVIP để hiện giá</div>
-                                <div class="flex space-x-2">
-                                    <button onclick="selectAppSubTab('${app.id}', 'VIP', event)" 
-                                        class="btn-press px-4 py-1 rounded-full border border-ink text-xs font-bold ${activeSub === 'VIP' ? 'bg-pinkMain shadow-xs' : 'bg-white hover:bg-pinkSoft/50'}">
-                                        VIP
-                                    </button>
-                                    <button onclick="selectAppSubTab('${app.id}', 'SVIP', event)" 
-                                        class="btn-press px-4 py-1 rounded-full border border-ink text-xs font-bold ${activeSub === 'SVIP' ? 'bg-pinkMain shadow-xs' : 'bg-white hover:bg-pinkSoft/50'}">
-                                        SVIP
-                                    </button>
-                                </div>
-                                ${!activeSub ? `
-                                    <p class="text-[11px] italic font-bold text-inkLight">Bấm chọn tab VIP hoặc SVIP để hiện giá.</p>
-                                ` : `
-                                    <div class="space-y-1.5 pt-1">
-                                        ${pkgsToRender.map(pkg => renderPackageRow(app.name + " (" + activeSub + ")", pkg)).join("")}
-                                    </div>
-                                `}
-                                <div class="text-[10px] font-bold text-inkLight pt-1">📌 ${app.note}</div>
-                            </div>
-                        `;
-                    } else {
-                        bodyHtml = `
-                            <div class="bg-[#FFFDF5] border-t border-ink p-3.5 space-y-1.5">
-                                ${app.packages.map(pkg => renderPackageRow(app.name, pkg)).join("")}
-                                <div class="text-[10px] font-bold text-inkLight pt-1">📌 ${app.note}</div>
-                            </div>
-                        `;
-                    }
-                }
-
-                card.innerHTML = `
-                    <div onclick="toggleAppAccordion('${app.id}')" class="cursor-pointer px-3.5 py-2.5 flex items-center justify-between hover:bg-pinkSoft/20 transition">
-                        <div class="flex items-center space-x-2.5 flex-wrap gap-y-1">
-                            <span class="w-7 h-7 rounded-full ${app.iconBg} border border-ink flex items-center justify-center font-display font-bold text-xs flex-shrink-0">
-                                ${app.iconText}
-                            </span>
-                            <span class="font-display font-bold text-xs sm:text-sm">${app.name}</span>
-                            ${badgesHtml}
-                        </div>
-                        <span class="w-6 h-6 rounded-full bg-pinkSoft border border-ink flex items-center justify-center text-[10px] flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}">
-                            ▼
-                        </span>
-                    </div>
-                    ${bodyHtml}
-                `;
-
-                containers[app.category].appendChild(card);
-            });
-        }
-
-        function renderPackageRow(appFullName, pkg) {
-            const fullOrderLabel = `${appFullName} - ${pkg.label} (${pkg.price})`;
-            const safeOrderLabel = fullOrderLabel.replace(/'/g, "\\'");
-            return `
-                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-ink/30 hover:border-ink transition">
-                    <span class="text-xs font-bold ${pkg.highlight ? 'text-pink-700' : 'text-ink'}">${pkg.label}</span>
-                    <div class="flex items-center space-x-2 flex-shrink-0">
-                        <span class="px-2.5 py-0.5 rounded-full bg-pinkBadge text-white border border-ink text-xs font-bold">
-                            ${pkg.price}
-                        </span>
-                        <button onclick="quickOrderPackage('${safeOrderLabel}', '${pkg.price}')" 
-                            class="btn-press px-2.5 py-0.5 rounded-full bg-mintMain border border-ink text-[11px] font-bold hover:bg-pinkSoft">
-                            Đặt gói
-                        </button>
-                    </div>
+        const isOpen = state.open.has(app.id) || q.length > 0;
+        let body = "";
+        if (isOpen) {
+          let rows = [];
+          let switcher = "";
+          if (app.tabs) {
+            const cur = state.subTabs[app.id] || "SVIP";
+            rows = app.tabs[cur] || [];
+            switcher = `<div class="flex gap-2 mb-2">
+              <button type="button" onclick="setSubTab('${app.id}','VIP',event)" class="neo-btn px-3 py-0.5 rounded-full text-xs font-bold ${cur === "VIP" ? "bg-[var(--accent)]" : "bg-[var(--card)]"}">VIP</button>
+              <button type="button" onclick="setSubTab('${app.id}','SVIP',event)" class="neo-btn px-3 py-0.5 rounded-full text-xs font-bold ${cur === "SVIP" ? "bg-[var(--accent)]" : "bg-[var(--card)]"}">SVIP</button>
+            </div>`;
+          } else {
+            rows = app.packages;
+          }
+          body = `<div class="border-t border-[var(--ink)] bg-[var(--panel)] p-3 space-y-1.5">
+            ${switcher}
+            ${rows.map(([lbl, price]) => {
+              const full = `${app.name} - ${lbl} (${price})`.replace(/'/g, "\\'");
+              return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--ink)]/30 text-xs font-bold">
+                <span>${lbl}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--badge)] text-white border border-[var(--ink)]">${price}</span>
+                  <button type="button" onclick="pickOrder('${full}')" class="neo-btn px-2.5 py-0.5 rounded-full bg-[var(--mint)]">Đặt</button>
                 </div>
-            `;
+              </div>`;
+            }).join("")}
+            <div class="text-[10px] text-[var(--muted)] pt-1">📌 ${app.note}</div>
+          </div>`;
         }
 
-        function quickOrderPackage(packageSummary, priceStr) {
-            incrementStat("openOrder", `Chọn đặt gói: ${packageSummary}`);
-            document.getElementById("ck-package-name").value = packageSummary;
-            updateLiveMessagePreview();
+        const card = document.createElement("div");
+        card.className = "neo-card rounded-2xl overflow-hidden";
+        card.innerHTML = `
+          <div onclick="toggleApp('${app.id}')" class="cursor-pointer px-3.5 py-2.5 flex items-center justify-between hover:bg-[var(--soft)]/40">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="w-7 h-7 rounded-full bg-[var(--soft)] border border-[var(--ink)] flex items-center justify-center font-display font-bold text-xs">${app.code}</span>
+              <span class="font-display font-bold text-sm">${app.name}</span>
+              ${app.badges.map(b => `<span class="px-2 py-0.5 rounded-full bg-[var(--mint)] border border-[var(--ink)] text-[10px] font-bold">${b}</span>`).join("")}
+            </div>
+            <span class="text-xs font-bold">${isOpen ? "▲" : "▼"}</span>
+          </div>
+          ${body}
+        `;
+        document.getElementById(map[app.cat]).appendChild(card);
+      });
+    }
 
-            const numericAmount = parseInt(priceStr.replace(/\D/g, ""), 10) * 1000;
-            const bAcc = document.getElementById("bank-acc-display").textContent.trim();
-            if (!isNaN(numericAmount) && numericAmount > 0 && !customImages.qrImage) {
-                const qrImg = document.getElementById("ck-qr-image");
-                qrImg.src = `https://img.vietqr.io/image/MB-${bAcc}-compact2.png?amount=${numericAmount}&addInfo=${encodeURIComponent("NAVIP " + packageSummary.slice(0, 25))}`;
-            }
+    function pickOrder(full) {
+      addStat("open", "Chọn gói: " + full);
+      document.getElementById("ck-pkg").value = full;
+      refreshPreview();
+      openTab("chuyen-khoan");
+      toast("Đã chọn gói!");
+    }
 
-            switchMainTab("chuyen-khoan");
-            showToast("Đã chọn gói! 🎀", `Điền tên FB của bạn và bấm xác nhận CK cho gói ${packageSummary} nha!`);
-        }
+    function uploadBills(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(f => {
+        const r = new FileReader();
+        r.onload = ev => {
+          state.bills.unshift({ src: ev.target.result, date: new Date().toLocaleDateString("vi-VN") });
+          state.bills = state.bills.slice(0, 15);
+          try { localStorage.setItem("navip_bills_v2", JSON.stringify(state.bills)); } catch (_) {}
+          renderBills();
+        };
+        r.readAsDataURL(f);
+      });
+    }
 
-        // =========================================================================
-        // 5B. TAB FB • BILL (LƯU TRỮ & CHỐNG LƯU ẢNH VỀ)
-        // =========================================================================
-        function handleGalleryUpload(event) {
-            const files = Array.from(event.target.files);
-            if (!files.length) return;
+    function renderBills() {
+      document.getElementById("bill-count").textContent = `${state.bills.length} ảnh`;
+      const g = document.getElementById("bill-grid");
+      if (!state.bills.length) {
+        g.className = "neo-card rounded-3xl p-5 text-center text-xs font-bold text-[var(--muted)] select-none";
+        g.textContent = "Chưa có ảnh bill nào được lưu trên trình duyệt này.";
+        return;
+      }
+      g.className = "grid grid-cols-2 sm:grid-cols-3 gap-3 select-none";
+      g.innerHTML = state.bills.map((b, i) => `
+        <div class="neo-card rounded-2xl overflow-hidden">
+          <img src="${b.src}" draggable="false" class="w-full h-36 object-cover pointer-events-none" />
+          <div class="px-2.5 py-1.5 flex items-center justify-between text-[10px] font-bold">
+            <span>${b.date}</span>
+            <button type="button" onclick="delBill(${i})" class="text-[#D6336C]">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    billGallery.unshift({
-                        id: Date.now() + Math.random(),
-                        name: file.name,
-                        src: e.target.result,
-                        time: new Date().toLocaleDateString("vi-VN")
-                    });
-                    if (billGallery.length > 20) billGallery.pop();
-                    try {
-                        localStorage.setItem("navip_bill_gallery", JSON.stringify(billGallery));
-                    } catch (err) {
-                        showToast("Bộ nhớ trình duyệt đầy ⚠️", "Ảnh vừa tải vượt quá dung lượng lưu tạm của trình duyệt.");
-                    }
-                    renderBillGallery();
-                };
-                reader.readAsDataURL(file);
-            });
-            showToast("Đã thêm ảnh bill! 📷", `Đã tải lên ${files.length} ảnh bill vào bộ sưu tập.`);
-        }
+    function delBill(i) {
+      state.bills.splice(i, 1);
+      localStorage.setItem("navip_bills_v2", JSON.stringify(state.bills));
+      renderBills();
+    }
 
-        function renderBillGallery() {
-            const container = document.getElementById("bill-gallery-container");
-            const badge = document.getElementById("bill-count-badge");
-            badge.textContent = `${billGallery.length} ảnh bill`;
+    function clearBills() {
+      state.bills = [];
+      localStorage.removeItem("navip_bills_v2");
+      renderBills();
+      toast("Đã xóa toàn bộ ảnh bill trên máy!");
+    }
 
-            if (billGallery.length === 0) {
-                container.className = "select-none bg-white border-2 border-dashed border-ink/50 rounded-3xl p-6 text-center min-h-[160px] flex flex-col items-center justify-center";
-                container.innerHTML = `
-                    <span class="text-3xl mb-1">🐰</span>
-                    <p class="font-display font-bold text-sm">Chưa có ảnh bill nào</p>
-                    <p class="text-[11px] font-bold text-inkLight mt-0.5">Bấm "Tải ảnh bill lên" để chọn nhiều ảnh bill/feedback từ máy (Chế độ chỉ xem, không lưu về).</p>
-                `;
-                return;
-            }
+    function toggleQr() { document.getElementById("qr-wrap").classList.toggle("hidden"); }
 
-            container.className = "select-none bg-white border-2 border-dashed border-ink/50 rounded-3xl p-4 grid grid-cols-2 sm:grid-cols-3 gap-3";
-            container.innerHTML = billGallery.map((item, idx) => `
-                <div oncontextmenu="return false;" class="relative rounded-2xl border border-ink overflow-hidden bg-pinkSoft/20 group select-none">
-                    <img src="${item.src}" alt="Bill" draggable="false" oncontextmenu="return false;" class="w-full h-40 object-cover pointer-events-none select-none">
-                    <div class="absolute inset-0 bg-transparent"></div>
-                    <div class="p-1.5 bg-white border-t border-ink flex items-center justify-between text-[10px] font-bold relative z-10">
-                        <span class="truncate">🔒 ${item.time}</span>
-                        <button onclick="removeGalleryItem(${idx})" class="text-pink-600 hover:underline ml-1">Xóa</button>
-                    </div>
-                </div>
-            `).join("");
-        }
+    async function compressFile(file, maxW = 1000, q = 0.72) {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, maxW / bmp.width);
+      const c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * scale);
+      c.height = Math.round(bmp.height * scale);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", q).split(",")[1];
+    }
 
-        function removeGalleryItem(index) {
-            billGallery.splice(index, 1);
-            localStorage.setItem("navip_bill_gallery", JSON.stringify(billGallery));
-            renderBillGallery();
-        }
+    async function attachBill(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      state.billMime = "image/jpeg";
+      try { state.billBase64 = await compressFile(f); } catch (_) { state.billBase64 = ""; }
+      document.getElementById("bill-attach-label").textContent = "✅ Đã nén bill: " + f.name.slice(0, 18);
+    }
 
-        // =========================================================================
-        // 6. TAB CHUYỂN KHOẢN & GỬI WEBHOOK GOOGLE APPS SCRIPT
-        // =========================================================================
-        function maskSensitiveText(str) {
-            if (!str) return "***";
-            const clean = str.trim();
-            if (clean.length <= 2) return clean[0] + "*";
-            if (clean.length <= 5) return clean.slice(0, 2) + "***";
-            return clean.slice(0, 3) + "****" + clean.slice(-2);
-        }
+    function refreshPreview() {
+      const n = document.getElementById("ck-name").value.trim() || "(Chưa nhập)";
+      const p = document.getElementById("ck-pkg").value.trim() || "(Chưa nhập)";
+      const c = document.getElementById("ck-contact").value.trim();
+      const d = document.getElementById("ck-device").value;
+      document.getElementById("ck-preview").textContent =
+        `Chào NAVIP.com, mình đã chuyển khoản:\n- Khách: ${n}\n- Gói: ${p}\n- LH: ${c || "FB"}\n- Máy: ${d}`;
+    }
 
-        function closePostCkModal() {
-            document.getElementById("post-ck-modal").classList.add("hidden");
-        }
+    async function submitOrder() {
+      const name = document.getElementById("ck-name").value.trim();
+      const pkg = document.getElementById("ck-pkg").value.trim();
+      const contact = document.getElementById("ck-contact").value.trim();
+      const device = document.getElementById("ck-device").value;
+      if (!name || !pkg) { toast("Nhập tên khách và gói trước nhé!"); return; }
 
-        function copyLastPlainOrderMsg() {
-            if (!lastPlainOrderMsg) return;
-            copyTextToClip(lastPlainOrderMsg);
-            showToast("Đã copy nội dung đơn! 📋", "Bạn bấm vào nút Nhắn Facebook Shop để dán và nhận acc nha!");
-        }
+      const btn = document.getElementById("ck-submit-btn");
+      btn.disabled = true;
+      const msg = `Chào NAVIP.com, mình đã CK:\n- Khách: ${name}\n- Gói: ${pkg}\n- LH: ${contact || "FB"}\n- Máy: ${device}`;
+      state.lastMsg = msg;
+      copyText(msg);
 
-        function toggleQRBox() {
-            const box = document.getElementById("qr-box-wrapper");
-            box.classList.toggle("hidden");
-        }
+      const payload = {
+        type: "XAC_NHAN_CHUYEN_KHOAN_NAVIP",
+        timestamp: new Date().toLocaleString("vi-VN"),
+        customer: name, customerName: name,
+        plan: pkg, packageName: pkg,
+        contact, device,
+        hasBillAttached: Boolean(state.billBase64),
+        billBase64: state.billBase64 || "",
+        billMime: state.billMime
+      };
 
-        function uploadCustomQR(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                customImages.qrImage = e.target.result;
-                localStorage.setItem("navip_custom_images", JSON.stringify(customImages));
-                const img = document.getElementById("ck-qr-image");
-                img.src = e.target.result;
-                img.style.display = "block";
-                document.getElementById("qr-fallback-text").classList.add("hidden");
-                showToast("Đã đổi & lưu ảnh QR! ✨", "Ảnh mã QR mới của shop đã được lưu tự động.");
-            };
-            reader.readAsDataURL(file);
-        }
+      let ok = true;
+      try {
+        await fetch(state.webhook || DEFAULT_WEBHOOK, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) { ok = false; }
 
-        async function compressBillImage(file, maxW = 1080, quality = 0.72) {
-            const bmp = await createImageBitmap(file);
-            const scale = Math.min(1, maxW / bmp.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(bmp.width * scale);
-            canvas.height = Math.round(bmp.height * scale);
-            canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
-            return canvas.toDataURL("image/jpeg", quality).split(",")[1];
-        }
+      const maskedName = mask(name);
+      state.orders.unshift({ time: payload.timestamp, name: maskedName, pkg, device, done: false });
+      localStorage.setItem("navip_orders_v2", JSON.stringify(state.orders));
+      renderOrders();
 
-        async function attachCKBill(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            attachedBillName = file.name;
-            attachedBillMime = "image/jpeg";
-            try {
-                attachedBillBase64 = await compressBillImage(file);
-            } catch (_) {
-                const reader = new FileReader();
-                attachedBillBase64 = await new Promise((resolve) => {
-                    reader.onload = (e) => resolve(String(e.target.result || "").split(",")[1] || null);
-                    reader.readAsDataURL(file);
-                });
-            }
-            document.getElementById("ck-bill-label").textContent = "✅ Đã nén bill: " + file.name.slice(0, 18);
-            updateLiveMessagePreview();
-            showToast("Đã nén bill! 📎", "Sẵn sàng gửi kèm Webhook khi bấm xác nhận.");
-        }
+      addStat("ck", `CK ${maskedName} - ${pkg}${ok ? "" : " (lỗi mạng)"}`);
+      addStat("copy", `Copy đơn ${maskedName}`);
 
-        function updateLiveMessagePreview() {
-            const name = document.getElementById("ck-customer-name").value.trim() || "(Chưa nhập tên)";
-            const pkg = document.getElementById("ck-package-name").value.trim() || "(Chưa nhập gói)";
-            const billStatus = attachedBillBase64 ? `Đã nén sẵn (${attachedBillName})` : "Sẽ gửi ảnh bill ở tin nhắn tiếp theo";
+      state.billBase64 = "";
+      document.getElementById("bill-attach-label").textContent = "📎 Đính kèm ảnh bill (tự nén)";
+      btn.disabled = false;
 
-            document.getElementById("live-msg-box").innerHTML = `
-                Chào NAVIP.com, mình đã chuyển khoản:<br>
-                - Khách: ${name}<br>
-                - Gói: ${pkg}<br>
-                - Nội dung CK: NAVIP ${pkg !== "(Chưa nhập gói)" ? pkg : "+ Ten app"}<br>
-                - Bill: ${billStatus}
-            `;
-        }
+      document.getElementById("done-summary").innerHTML = `
+        <div>Khách: ${maskedName}</div>
+        <div>Gói: ${pkg}</div>
+        <div>Máy: ${device}</div>
+        ${ok ? "" : '<div class="text-[#D6336C]">Gửi webhook lỗi mạng — hãy dán nội dung đã copy cho shop.</div>'}
+      `;
+      document.getElementById("done-modal").classList.remove("hidden");
+    }
 
-        async function submitTransferConfirmation() {
-            const customerName = document.getElementById("ck-customer-name").value.trim();
-            const packageName = document.getElementById("ck-package-name").value.trim();
-            const contact = document.getElementById("ck-contact").value.trim();
-            const device = document.getElementById("ck-device").value;
+    async function submitErrorReport() {
+      const name = document.getElementById("err-name").value.trim() || "Khách";
+      const pkg = document.getElementById("err-pkg").value.trim() || "Chưa rõ gói";
+      const desc = document.getElementById("err-desc").value.trim();
+      if (!desc) { toast("Nhập mô tả lỗi trước nhé!"); return; }
 
-            if (!customerName || !packageName) {
-                showToast("Thiếu thông tin 🐰", "Bạn điền Tên khách và Gói đã CK trước khi bấm xác nhận nha!");
-                return;
-            }
+      const msg = `[BÁO LỖI NAVIP] Khách: ${name} | Gói: ${pkg} | Lỗi: ${desc}`;
+      copyText(msg);
 
-            const btn = document.getElementById("btn-confirm-ck");
-            const oldHtml = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang mã hóa & gửi đơn...`;
+      const payload = {
+        type: "BAO_LOI_NAVIP",
+        timestamp: new Date().toLocaleString("vi-VN"),
+        customer: name,
+        packageName: pkg,
+        description: desc
+      };
+      try {
+        await fetch(state.webhook || DEFAULT_WEBHOOK, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
 
-            const plainMsg = `Chào NAVIP.com, mình đã chuyển khoản:\n- Khách: ${customerName}\n- Gói: ${packageName}\n- Liên hệ: ${contact || "Qua FB"}\n- Thiết bị: ${device}\n- Nội dung CK: NAVIP ${packageName}`;
-            lastPlainOrderMsg = plainMsg;
-            copyTextToClip(plainMsg);
+      addStat("open", `Báo lỗi ${mask(name)} - ${pkg}`);
+      document.getElementById("err-desc").value = "";
+      toast("Đã copy & gửi báo lỗi!");
+    }
 
-            const webhookPayload = {
-                id: Date.now(),
-                type: "XAC_NHAN_CHUYEN_KHOAN_NAVIP",
-                timestamp: new Date().toLocaleString("vi-VN"),
-                customer: customerName,
-                customerName: customerName,
-                plan: packageName,
-                packageName: packageName,
-                amount: (packageName.match(/\d+k/i)?.[0]) || "CK",
-                note: `LH: ${contact || "Qua FB"} | Máy: ${device}`,
-                contact: contact,
-                device: device,
-                hasBillAttached: Boolean(attachedBillBase64),
-                billBase64: attachedBillBase64 || "",
-                billMime: attachedBillMime,
-                source: "NAVIP.com",
-                completed: false
-            };
+    function renderOrders() {
+      const box = document.getElementById("order-history");
+      if (!state.orders.length) { box.textContent = "Chưa có đơn nào."; return; }
+      box.innerHTML = state.orders.slice(0, 8).map((o, i) => `
+        <div class="py-1.5 border-b border-[var(--ink)]/15 flex items-center justify-between gap-2">
+          <span>${o.name} • ${o.pkg} (${o.device})</span>
+          <button type="button" onclick="toggleDone(${i})" class="neo-btn px-2.5 py-0.5 rounded-full text-[10px] ${o.done ? "bg-[var(--mint)]" : "bg-[var(--card)]"}">${o.done ? "✅ Xong" : "Đánh dấu"}</button>
+        </div>
+      `).join("");
+    }
 
-            const maskedCustomer = maskSensitiveText(customerName);
-            const maskedContact = contact ? maskSensitiveText(contact) : "Bảo mật";
-            const safeLocalRecord = {
-                id: webhookPayload.id,
-                timestamp: webhookPayload.timestamp,
-                customerName: maskedCustomer,
-                packageName: packageName,
-                contact: maskedContact,
-                device: device,
-                completed: false
-            };
+    function toggleDone(i) {
+      const next = !state.orders[i].done;
+      state.orders[i].done = next;
+      localStorage.setItem("navip_orders_v2", JSON.stringify(state.orders));
+      state.stats.done = Math.max(0, (state.stats.done || 0) + (next ? 1 : -1));
+      state.logs.unshift({
+        time: new Date().toLocaleString("vi-VN"),
+        k: "done",
+        detail: (next ? "+1 xong: " : "-1 xong: ") + state.orders[i].pkg
+      });
+      state.logs = state.logs.slice(0, 60);
+      localStorage.setItem("navip_stats_v2", JSON.stringify(state.stats));
+      localStorage.setItem("navip_logs_v2", JSON.stringify(state.logs));
+      renderOrders();
+      renderStats();
+    }
 
-            const webhookUrl = document.getElementById("webhook-url-input").value.trim() || DEFAULT_WEBHOOK;
-            let sentOk = true;
-            try {
-                await fetch(webhookUrl, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(webhookPayload)
-                });
-            } catch (err) {
-                console.error("Webhook error:", err);
-                sentOk = false;
-            }
+    function clearOrders() {
+      state.orders = [];
+      localStorage.removeItem("navip_orders_v2");
+      renderOrders();
+    }
 
-            ckHistory.unshift(safeLocalRecord);
-            localStorage.setItem("navip_ck_history", JSON.stringify(ckHistory));
-            renderLocalCkHistory();
+    function openBankModal() {
+      document.getElementById("inp-bank").value = state.bank.name || "";
+      document.getElementById("inp-acc").value = state.bank.acc || "";
+      document.getElementById("inp-owner").value = state.bank.owner || "";
+      document.getElementById("inp-fb").value = state.bank.fb || DEFAULT_FB;
+      document.getElementById("bank-modal").classList.remove("hidden");
+    }
+    function closeBankModal() { document.getElementById("bank-modal").classList.add("hidden"); }
+    function saveBank() {
+      state.bank = {
+        name: document.getElementById("inp-bank").value.trim() || "MB Bank",
+        acc: document.getElementById("inp-acc").value.trim() || "0987654321",
+        owner: document.getElementById("inp-owner").value.trim() || "NAVIP SHOP",
+        fb: document.getElementById("inp-fb").value.trim() || DEFAULT_FB
+      };
+      localStorage.setItem("navip_bank_v2", JSON.stringify(state.bank));
+      applyBank();
+      closeBankModal();
+      toast("Đã lưu cấu hình CK & Fanpage!");
+    }
 
-            incrementStat("confirmCk", `Xác nhận CK: ${maskedCustomer} - ${packageName}${sentOk ? "" : " (lỗi mạng webhook)"}`);
-            incrementStat("copyFb", `Copy nội dung CK (${maskedCustomer})`);
+    function addStat(k, detail) {
+      state.stats[k] = (state.stats[k] || 0) + 1;
+      state.logs.unshift({ time: new Date().toLocaleString("vi-VN"), k, detail });
+      state.logs = state.logs.slice(0, 60);
+      localStorage.setItem("navip_stats_v2", JSON.stringify(state.stats));
+      localStorage.setItem("navip_logs_v2", JSON.stringify(state.logs));
+      renderStats();
+    }
 
-            document.getElementById("ck-customer-name").value = "";
-            document.getElementById("ck-contact").value = "";
-            attachedBillBase64 = null;
-            attachedBillName = "";
-            document.getElementById("ck-bill-label").textContent = "📎 Đính kèm ảnh bill CK (tự nén gửi Tele)";
-            updateLiveMessagePreview();
+    function renderStats() {
+      document.getElementById("st-open").textContent = state.stats.open || 0;
+      document.getElementById("st-copy").textContent = state.stats.copy || 0;
+      document.getElementById("st-qr").textContent = state.stats.qr || 0;
+      document.getElementById("st-ck").textContent = state.stats.ck || 0;
+      document.getElementById("st-done").textContent = state.stats.done || 0;
+      const box = document.getElementById("log-list");
+      box.innerHTML = state.logs.length
+        ? state.logs.map(l => `<div>• ${l.detail} <span class="opacity-70">(${l.time})</span></div>`).join("")
+        : "Chưa có log.";
+    }
 
-            btn.disabled = false;
-            btn.innerHTML = oldHtml;
+    function saveWebhook() {
+      state.webhook = document.getElementById("webhook-input").value.trim() || DEFAULT_WEBHOOK;
+      localStorage.setItem("navip_webhook_v2", state.webhook);
+      toast("Đã lưu Webhook!");
+    }
 
-            const fbUrl = bankConfig.fbUrl || SHOP_FB_URL;
-            document.getElementById("modal-fb-receive-btn").href = fbUrl;
-            document.getElementById("modal-order-summary").innerHTML = `
-                <div>👤 Khách hàng: <span class="text-pink-600">${maskedCustomer}</span> (Đã bảo mật)</div>
-                <div>🎁 Gói đăng ký: <span>${packageName}</span></div>
-                <div>📱 Thiết bị: <span>${device}</span> • Liên hệ: <span>${maskedContact}</span></div>
-                ${sentOk ? "" : '<div class="text-amber-700">⚠️ Gửi webhook gặp lỗi mạng, hãy dán nội dung đã copy cho shop.</div>'}
-            `;
-            document.getElementById("post-ck-modal").classList.remove("hidden");
-        }
+    function resetLogs() {
+      state.stats = { open: 0, copy: 0, qr: 0, ck: 0, done: 0 };
+      state.logs = [];
+      localStorage.setItem("navip_stats_v2", JSON.stringify(state.stats));
+      localStorage.setItem("navip_logs_v2", JSON.stringify(state.logs));
+      renderStats();
+    }
 
-        function renderLocalCkHistory() {
-            const box = document.getElementById("local-ck-history");
-            if (ckHistory.length === 0) {
-                box.textContent = "Chưa có lần xác nhận CK nào trên máy này.";
-                return;
-            }
-            box.innerHTML = ckHistory.slice(0, 8).map((item, idx) => `
-                <div class="py-1.5 border-b border-dashed border-ink/20 flex items-center justify-between gap-2">
-                    <div>
-                        <span>🔒 <strong>${item.customerName}</strong> • ${item.packageName} (${item.device})</span>
-                        <span class="block text-[10px] text-inkLight">${item.timestamp} • LH: ${item.contact || "Bảo mật"}</span>
-                    </div>
-                    <button type="button" onclick="toggleOrderCompleted(${idx})" 
-                        class="btn-press px-2.5 py-1 rounded-full border border-ink text-[10px] font-bold whitespace-nowrap ${item.completed ? 'bg-mintMain text-emerald-900' : 'bg-white hover:bg-pinkSoft'}">
-                        ${item.completed ? '✅ Đã hoàn thành' : '⬜ Đánh dấu xong'}
-                    </button>
-                </div>
-            `).join("");
-        }
+    function downloadFile(name, content, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name;
+      a.click();
+    }
 
-        function toggleOrderCompleted(index) {
-            const order = ckHistory[index];
-            if (!order) return;
-            order.completed = !order.completed;
-            localStorage.setItem("navip_ck_history", JSON.stringify(ckHistory));
+    function exportCSV() {
+      const rows = ["Time,Action,Detail", ...state.logs.map(l => `"${l.time}","${l.k}","${l.detail.replace(/"/g, '""')}"`)];
+      downloadFile("navip-report.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8");
+    }
 
-            if (order.completed) {
-                incrementStat("completedOrders", `Hoàn thành đơn: ${order.customerName} - ${order.packageName}`);
-                showToast("Đơn hoàn thành! 🎉", `Đã cộng +1 vào Số đơn hoàn thành trong mục Báo cáo.`);
-            } else {
-                adjustCompletedOrders(-1);
-            }
-            renderLocalCkHistory();
-        }
+    function exportJSON() {
+      downloadFile("navip-report.json", JSON.stringify({ stats: state.stats, logs: state.logs }, null, 2), "application/json");
+    }
 
-        function clearLocalHistory() {
-            ckHistory = [];
-            localStorage.removeItem("navip_ck_history");
-            renderLocalCkHistory();
-            showToast("Đã xóa lịch sử! 🧹", "Lịch sử xác nhận tạm thời trên máy đã được làm sạch.");
-        }
-
-        function toggleEditBankModal() {
-            const modal = document.getElementById("edit-bank-modal");
-            if (modal.classList.contains("hidden")) {
-                document.getElementById("edit-bank-name").value = bankConfig.bankName || "MB Bank";
-                document.getElementById("edit-bank-acc").value = bankConfig.account || "0987654321";
-                document.getElementById("edit-bank-owner").value = bankConfig.owner || "NAVIP SHOP";
-                document.getElementById("edit-fb-url").value = bankConfig.fbUrl || SHOP_FB_URL;
-            }
-            modal.classList.toggle("hidden");
-        }
-
-        function saveBankInfo() {
-            bankConfig = {
-                bankName: document.getElementById("edit-bank-name").value.trim() || "MB Bank",
-                account: document.getElementById("edit-bank-acc").value.trim() || "0987654321",
-                owner: document.getElementById("edit-bank-owner").value.trim() || "NAVIP SHOP",
-                fbUrl: document.getElementById("edit-fb-url").value.trim() || SHOP_FB_URL
-            };
-            localStorage.setItem("navip_bank_config", JSON.stringify(bankConfig));
-            applyBankConfigToUI();
-            toggleEditBankModal();
-            showToast("Đã lưu thông tin shop! 💾", "Thông tin ngân hàng & link Facebook đã được cập nhật.");
-        }
-
-        // =========================================================================
-        // 7. TAB BÁO CÁO (THỐNG KÊ, XUẤT CSV/JSON, GỬI LỖI WEBHOOK)
-        // =========================================================================
-        function incrementStat(key, logMessage) {
-            appStats[key] = (appStats[key] || 0) + 1;
-            localStorage.setItem("navip_stats", JSON.stringify(appStats));
-
-            activityLogs.unshift({
-                time: new Date().toLocaleString("vi-VN"),
-                action: key,
-                detail: logMessage
-            });
-            if (activityLogs.length > 50) activityLogs.pop();
-            localStorage.setItem("navip_logs", JSON.stringify(activityLogs));
-
-            renderStatsAndLogs();
-        }
-
-        function renderStatsAndLogs() {
-            document.getElementById("stat-open-order").textContent = appStats.openOrder || 0;
-            document.getElementById("stat-copy-fb").textContent = appStats.copyFb || 0;
-            document.getElementById("stat-view-qr").textContent = appStats.viewQr || 0;
-            document.getElementById("stat-confirm-ck").textContent = appStats.confirmCk || 0;
-            document.getElementById("stat-completed-orders").textContent = appStats.completedOrders || 0;
-
-            const logBox = document.getElementById("activity-log-list");
-            if (activityLogs.length === 0) {
-                logBox.textContent = "Chưa có log hoạt động nào.";
-                return;
-            }
-            logBox.innerHTML = activityLogs.map(l => `
-                <div class="py-1 border-b border-ink/10 flex justify-between gap-2">
-                    <span>• ${l.detail}</span>
-                    <span class="text-[10px] flex-shrink-0">${l.time}</span>
-                </div>
-            `).join("");
-        }
-
-        function saveWebhookUrl() {
-            const url = document.getElementById("webhook-url-input").value.trim();
-            localStorage.setItem("navip_webhook", url);
-            showToast("Đã lưu Webhook! 🔗", "Mọi đơn hàng & báo cáo sẽ gửi về đường dẫn này.");
-        }
-
-        async function submitIssueReport() {
-            const contact = document.getElementById("issue-contact").value.trim();
-            const pkg = document.getElementById("issue-package").value.trim();
-            const desc = document.getElementById("issue-desc").value.trim();
-
-            if (!contact || !pkg || !desc) {
-                showToast("Thiếu thông tin 🥺", "Bạn điền đủ Zalo/FB, gói lỗi và mô tả giúp shop nha!");
-                return;
-            }
-
-            const payload = {
-                type: "BAO_CAO_LOI_NAVIP",
-                timestamp: new Date().toLocaleString("vi-VN"),
-                customer: contact,
-                plan: "BÁO LỖI: " + pkg,
-                amount: "0",
-                note: desc,
-                contact: contact,
-                packageName: pkg,
-                issue: desc,
-                source: "NAVIP.com"
-            };
-
-            const webhookUrl = document.getElementById("webhook-url-input").value.trim() || DEFAULT_WEBHOOK;
-            try {
-                await fetch(webhookUrl, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify(payload)
-                });
-            } catch (err) {
-                console.error(err);
-            }
-
-            const maskedIssueContact = maskSensitiveText(contact);
-            incrementStat("confirmCk", `Báo lỗi gói ${pkg} (${maskedIssueContact})`);
-            document.getElementById("issue-contact").value = "";
-            document.getElementById("issue-package").value = "";
-            document.getElementById("issue-desc").value = "";
-            showToast("Đã gửi báo cáo lỗi! 💌", "Thông tin của bạn đã được bảo mật và gửi thẳng cho shop hỗ trợ!");
-        }
-
-        function adjustCompletedOrders(delta) {
-            const current = appStats.completedOrders || 0;
-            const nextVal = Math.max(0, current + delta);
-            appStats.completedOrders = nextVal;
-            localStorage.setItem("navip_stats", JSON.stringify(appStats));
-
-            if (delta > 0) {
-                activityLogs.unshift({
-                    time: new Date().toLocaleString("vi-VN"),
-                    action: "completedOrders",
-                    detail: `Cập nhật thủ công: Số đơn hoàn thành = ${nextVal}`
-                });
-                localStorage.setItem("navip_logs", JSON.stringify(activityLogs));
-            }
-            renderStatsAndLogs();
-        }
-
-        function resetStatsAndLogs() {
-            appStats = { openOrder: 0, copyFb: 0, viewQr: 0, confirmCk: 0, completedOrders: 0 };
-            activityLogs = [];
-            localStorage.setItem("navip_stats", JSON.stringify(appStats));
-            localStorage.setItem("navip_logs", JSON.stringify(activityLogs));
-            renderStatsAndLogs();
-            showToast("Đã xóa thống kê! 🧹", "Các chỉ số đếm trên trình duyệt đã về 0.");
-        }
-
-        function exportLogsCSV() {
-            let csv = "\uFEFFThoi gian,Hanh dong,Chi tiet\n";
-            activityLogs.forEach(l => {
-                csv += `"${l.time}","${l.action}","${l.detail.replace(/"/g, '""')}"\n`;
-            });
-            downloadFile(csv, "bao-cao-navip.csv", "text/csv;charset=utf-8;");
-        }
-
-        function exportLogsJSON() {
-            const data = { stats: appStats, logs: activityLogs };
-            downloadFile(JSON.stringify(data, null, 2), "bao-cao-navip.json", "application/json");
-        }
-
-        function downloadFile(content, filename, mimeType) {
-            const blob = new Blob([content], { type: mimeType });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        // =========================================================================
-        // 8. TIỆN ÍCH COPY & TOAST THÔNG BÁO
-        // =========================================================================
-        function copyTextToClip(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).catch(() => {});
-                return;
-            }
-            const el = document.createElement("textarea");
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand("copy");
-            document.body.removeChild(el);
-        }
-
-        let toastTimeout;
-        function showToast(title, message) {
-            const popup = document.getElementById("toast-popup");
-            document.getElementById("toast-head").textContent = title;
-            document.getElementById("toast-body").textContent = message;
-            popup.classList.remove("translate-y-28", "opacity-0");
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                popup.classList.add("translate-y-28", "opacity-0");
-            }, 4200);
-        }
-    </script>
+    setTheme(state.theme);
+    applyBank();
+    applyImages();
+    refreshPreview();
+    document.getElementById("webhook-input").value = state.webhook;
+    document.getElementById("music-url-input").value = ytId(state.audioUrl) ? state.audioUrl : DEFAULT_YT;
+    document.getElementById("bgm-audio").volume = 0.35;
+    loadAudioSource(state.audioUrl, false);
+    renderApps();
+    renderBills();
+    renderOrders();
+    renderStats();
+  </script>
 </body>
 </html>
