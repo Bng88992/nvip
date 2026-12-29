@@ -1,0 +1,109 @@
+<script>
+  (function () {
+    const CONFIG_KEY = 'NAVIP_MASTER_CONFIG_V1';
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('NAVIP_SYNC_CHANNEL') : null;
+
+    function toggleEl(el, show) {
+      if (!el) return;
+      el.classList.toggle('hidden', !show);
+    }
+
+    function applyMasterConfig(cfg) {
+      if (!cfg) return;
+      const f = cfg.features || {};
+      const t = cfg.texts || {};
+
+      if (t.pageTitle) document.title = t.pageTitle;
+      const headerBrand = document.querySelector('header .text-xs span:last-child');
+      if (headerBrand && t.headerBrand) headerBrand.textContent = t.headerBrand;
+
+      const logo = document.querySelector('#banner-box .logo-text');
+      if (logo && t.logoText) logo.textContent = t.logoText;
+
+      const bannerSub = document.querySelector('#banner-box .inline-flex span:last-child');
+      if (bannerSub && t.bannerSub) bannerSub.textContent = t.bannerSub;
+
+      const fbHeader = document.getElementById('header-fb-link');
+      const fbBill = document.getElementById('bill-fb-link');
+      if (t.fbUrl) {
+        if (fbHeader) fbHeader.href = t.fbUrl;
+        if (fbBill) fbBill.href = t.fbUrl;
+      }
+      if (fbHeader && t.fbLabel) fbHeader.textContent = t.fbLabel;
+
+      const cat1 = document.querySelector('#cat-xinh-dep h2');
+      const cat2 = document.querySelector('#cat-chinh-sua h2');
+      const cat3 = document.querySelector('#cat-hoc-tap h2');
+      if (cat1 && t.catXinhDep) cat1.textContent = t.catXinhDep;
+      if (cat2 && t.catChinhSua) cat2.textContent = t.catChinhSua;
+      if (cat3 && t.catHocTap) cat3.textContent = t.catHocTap;
+
+      const qrBadge = document.querySelector('#view-chuyen-khoan .rounded-full.bg-\\[var\\(--mint\\)\\]');
+      if (qrBadge && t.bankNote) qrBadge.textContent = t.bankNote;
+
+      if (t.marquee) {
+        const items = t.marquee.split('|').map(s => s.trim()).filter(Boolean);
+        const track = document.querySelector('.marquee-track');
+        if (track && items.length) {
+          const doubled = [...items, ...items];
+          track.innerHTML = doubled.map((txt, i) => `<span>${txt}</span>${i < doubled.length - 1 ? '<span>•</span>' : ''}`).join('');
+        }
+      }
+
+      // Bật/tắt tính năng
+      toggleEl(document.getElementById('music-btn'), f.music !== false);
+      toggleEl(document.querySelector('button[onclick="toggleMusicDrawer()"]'), f.musicDrawer !== false);
+      toggleEl(document.getElementById('theme-select'), f.themeSelect !== false);
+      toggleEl(fbHeader, f.fanpageBtn !== false);
+      toggleEl(document.querySelector('#banner-box .absolute'), f.bannerEdit !== false);
+      toggleEl(document.querySelector('#cat-xinh-dep .flex.items-center.gap-1\\.5'), f.mascot !== false);
+      toggleEl(document.querySelector('.marquee-track')?.parentElement, f.marquee !== false);
+      toggleEl(document.querySelector('#view-menu > .neo-card'), f.searchFilter !== false);
+      toggleEl(document.querySelector('#view-fb-bill label'), f.billUpload !== false);
+      toggleEl(document.querySelector('#view-fb-bill button[onclick="clearBills()"]'), f.billUpload !== false);
+
+      const navMap = {
+        'xinh-dep': f.tabXinhDep !== false,
+        'chinh-sua': f.tabChinhSua !== false,
+        'hoc-tap': f.tabHocTap !== false,
+        'quyen-loi': f.tabQuyenLoi !== false,
+        'luu-y': f.tabLuuY !== false,
+        'fb-bill': f.tabFbBill !== false,
+        'chuyen-khoan': f.tabChuyenKhoan !== false,
+        'bao-cao': f.tabBaoCao !== false,
+      };
+      for (const [nav, ok] of Object.entries(navMap)) {
+        toggleEl(document.querySelector(`.nav-btn[data-nav="${nav}"]`), ok);
+      }
+      toggleEl(document.getElementById('cat-xinh-dep'), f.tabXinhDep !== false);
+      toggleEl(document.getElementById('cat-chinh-sua'), f.tabChinhSua !== false);
+      toggleEl(document.getElementById('cat-hoc-tap'), f.tabHocTap !== false);
+    }
+
+    function showBankToast(tx) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-4 right-4 z-50 neo-card rounded-2xl px-4 py-3 bg-[var(--card)] text-xs font-bold max-w-xs';
+      toast.innerHTML = `💳 Nhận CK ${Number(tx.amount || 0).toLocaleString('vi-VN')}đ (${tx.bank || 'Bank'})<div class="text-[var(--muted)] mt-0.5">${tx.content || ''}</div>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 5000);
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
+      if (saved) applyMasterConfig(saved);
+    } catch {}
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === CONFIG_KEY && e.newValue) {
+        try { applyMasterConfig(JSON.parse(e.newValue)); } catch {}
+      }
+    });
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data?.type === 'CONFIG_UPDATE') applyMasterConfig(ev.data.payload);
+        if (ev.data?.type === 'BANK_ALERT') showBankToast(ev.data.payload);
+      };
+    }
+  })();
+</script>
