@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVIP • Web Mẹ (parent-navip-v12)</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #fde8f1 0%, #fff6fa 52%, #f9e6f0 100%);
+      --card-bg: #ffffff;
+      --pink: #f4669c;
+      --pink-dark: #d93878;
+      --pink-soft: #fff0f6;
+      --border: #f3d2e1;
+      --text: #221c21;
+      --muted: #6c5d66;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 10px 28px rgba(214, 92, 142, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      padding: 18px 14px 56px;
+    }
+
+    .app {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff7aa8, #f25590);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      border: 1px solid var(--border);
+      color: var(--pink-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #ff7aa8, #f4669c);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(244, 102, 156, 0.25);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .qr-card {
+      text-align: center;
+    }
+
+    .qr-frame {
+      width: 100%;
+      max-width: 390px;
+      margin: 10px auto 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--pink-soft);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .info-box {
+      background: var(--pink-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-val {
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .btn-copy {
+      margin-left: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--pink-dark);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--pink);
+    }
+
+    .textarea {
+      min-height: 130px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7aa8, #f4669c);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(244, 102, 156, 0.25);
+    }
+
+    .btn-secondary {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .actions-inline {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-soft {
+      border: 1px solid var(--border);
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border-radius: var(--radius-pill);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 8px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--pink-soft);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #241920;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <div class="top-bar">
+        <div class="brand-row">
+          <div class="brand-badge">M</div>
+          <div>
+            <h1 class="title">NAVIP • Web Mẹ (v12)</h1>
+            <p class="subtitle">Chỉ 1 QR nội địa (VietQR / NAPAS 247) • Đã bỏ cổng quốc tế</p>
+          </div>
+        </div>
+        <span class="badge" id="syncBadge">LOCAL_ONLY</span>
+      </div>
+    </section>
+
+    <nav class="card mode-switch" aria-label="Chuyển chế độ">
+      <button class="mode-btn active" type="button" data-view="admin">Web Mẹ (Quản Lý)</button>
+      <button class="mode-btn" type="button" data-view="child">Xem thử Web Con</button>
+    </nav>
+
+    <!-- VIEW 1: WEB MẸ (QUẢN LÝ) -->
+    <div class="view-panel active" id="view-admin">
+      <section class="card">
+        <h2 class="section-title">Cấu hình QR &amp; Ngân hàng (Đẩy Web con)</h2>
+        <div class="field">
+          <label for="cfgBank">Kênh / Ngân hàng</label>
+          <input class="input" id="cfgBank" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgStk">Số tài khoản / SĐT</label>
+          <input class="input" id="cfgStk" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgName">Chủ tài khoản</label>
+          <input class="input" id="cfgName" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgFb">Link Fanpage (đồng bộ Web Con)</label>
+          <input class="input" id="cfgFb" type="url" />
+        </div>
+        <div class="field">
+          <label for="cfgBgm">Nhạc nền mặc định (đồng bộ Web Con)</label>
+          <input class="input" id="cfgBgm" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfgQrUrl">Đường dẫn hoặc Data URI QR</label>
+          <input class="input" id="cfgQrUrl" type="text" placeholder="https://... hoặc data:image/..." />
+        </div>
+        <div class="field">
+          <label for="cfgQrFile">Tải ảnh QR mới</label>
+          <input class="input" id="cfgQrFile" type="file" accept="image/*" />
+        </div>
+        <div class="actions-inline">
+          <button class="btn-soft" type="button" id="btnSaveConfig">Lưu &amp; Đẩy Web con</button>
+          <button class="btn-secondary" type="button" id="btnResetConfig">Mặc định</button>
+          <button class="btn-secondary" type="button" id="btnExportCatalog">Xuất catalog.json</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="top-bar">
+          <h2 class="section-title" style="margin:0;">Đơn CK từ Web Con</h2>
+          <span class="badge" id="orderCount">0 đơn</span>
+        </div>
+
+        <div class="actions-inline">
+          <button class="btn-soft" type="button" id="btnExportCsv">Xuất CSV</button>
+          <button class="btn-soft" type="button" id="btnExportJson">Xuất JSON</button>
+          <button class="btn-soft" type="button" id="btnClearOrders">Xóa lịch sử</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Khách</th>
+                <th>Gói</th>
+                <th>OS</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="4">Chưa có đơn nào.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Kho Bill (LOCKED_BILLS) &amp; JSON</h2>
+        <div class="field">
+          <label for="adminJson">Dữ liệu cấu hình + đơn (JSON)</label>
+          <textarea class="textarea" id="adminJson"></textarea>
+        </div>
+        <div class="actions-inline">
+          <button class="btn-soft" type="button" id="btnExportLockedBills">Xuất LOCKED_BILLS.json</button>
+          <button class="btn-secondary" type="button" id="btnImportAdminJson">Import JSON</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: XEM THỬ WEB CON -->
+    <div class="view-panel" id="view-child">
+      <section class="card qr-card">
+        <div class="qr-frame">
+          <img id="qrImg" src="" alt="Mã QR VietQR / NAPAS 247" />
+        </div>
+
+        <div class="info-box">
+          <div class="info-row">
+            <span class="info-label">Ngân hàng / Kênh</span>
+            <span class="info-val" id="bankVal">MOMO</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Số tài khoản / SĐT</span>
+            <span class="info-val">
+              <span id="stkVal">0388875051</span>
+              <button class="btn-copy" type="button" id="btnCopyStk">Copy</button>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Chủ tài khoản</span>
+            <span class="info-val" id="nameVal">NGUYEN TRUONG BAO NGA</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Xác nhận đã chuyển khoản (Xem thử)</h2>
+        <form id="confirmForm">
+          <div class="grid-2">
+            <div class="field">
+              <label for="customerName">Tên FB / Tên khách</label>
+              <input class="input" id="customerName" type="text" placeholder="Nhập tên khách" required />
+            </div>
+            <div class="field">
+              <label for="packageName">Gói đã CK</label>
+              <input class="input" id="packageName" type="text" placeholder="VD: Wink SVIP" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="contactLink">Zalo / Link FB nhận acc</label>
+              <input class="input" id="contactLink" type="text" placeholder="Link hoặc SĐT" />
+            </div>
+            <div class="field">
+              <label for="osType">Hệ điều hành</label>
+              <select class="select" id="osType">
+                <option value="iOS">iOS</option>
+                <option value="Android">Android</option>
+                <option value="Windows/Mac">Windows/Mac</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="billFile">Đính kèm ảnh bill (tùy chọn)</label>
+            <input class="input" id="billFile" type="file" accept="image/*" />
+          </div>
+
+          <div class="field">
+            <label for="notePreview">Nội dung xác nhận</label>
+            <textarea class="textarea" id="notePreview" rows="3" readonly></textarea>
+          </div>
+
+          <button class="btn-primary" type="submit">Lưu đơn &amp; Copy nội dung</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG_KEY = "NAVIP_WEB_ME_STATE_V1";
+    const ORDERS_KEY = "NAVIP_V11_ORDERS";
+    const SYNC_KEY = "NAVIP_CATALOG_SYNC";
+    const CHANNEL_NAME = "navip_sync_channel";
+    const bc = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    const DEFAULT_QR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420"><rect width="420" height="420" rx="28" fill="%23fff5fa" stroke="%23f4669c" stroke-width="6" stroke-dasharray="14 10"/><rect x="60" y="60" width="300" height="300" rx="22" fill="%23ffffff" stroke="%23e8c2d3" stroke-width="3"/><rect x="86" y="86" width="64" height="64" rx="10" fill="none" stroke="%23182230" stroke-width="14"/><rect x="108" y="108" width="20" height="20" fill="%23182230"/><rect x="270" y="86" width="64" height="64" rx="10" fill="none" stroke="%23182230" stroke-width="14"/><rect x="292" y="108" width="20" height="20" fill="%23182230"/><rect x="86" y="270" width="64" height="64" rx="10" fill="none" stroke="%23182230" stroke-width="14"/><rect x="108" y="292" width="20" height="20" fill="%23182230"/><circle cx="210" cy="210" r="28" fill="%23fff0f6" stroke="%23f4669c" stroke-width="4"/><text x="210" y="216" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="%23d93878">QR</text><text x="210" y="396" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="%23c73873">VIETQR • NAPAS 247</text></svg>';
+
+    const DEFAULT_CFG = {
+      bankChannel: "MOMO",
+      accountNumber: "0388875051",
+      accountName: "NGUYEN TRUONG BAO NGA",
+      headerFbLink: "https://www.facebook.com/share/1CcBPDoLBa/?mibextid=wwXIfr",
+      defaultBgm: "./bgm.mp3",
+      qrUrl: DEFAULT_QR,
+      paymentMode: "VIETQR_NAPAS_247_ONLY"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function getConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (!raw) return { ...DEFAULT_CFG };
+        const parsed = JSON.parse(raw);
+        delete parsed.internationalGateway;
+        delete parsed.intlPayment;
+        return { ...DEFAULT_CFG, ...parsed, paymentMode: "VIETQR_NAPAS_247_ONLY" };
+      } catch {
+        return { ...DEFAULT_CFG };
+      }
+    }
+
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function broadcastCatalog(cfg) {
+      const payload = {
+        version: Date.now(),
+        updatedAt: new Date().toISOString(),
+        headerFbLink: cfg.headerFbLink,
+        defaultBgm: cfg.defaultBgm,
+        payment: {
+          bankChannel: cfg.bankChannel,
+          accountNumber: cfg.accountNumber,
+          accountName: cfg.accountName,
+          qrUrl: cfg.qrUrl,
+          paymentMode: "VIETQR_NAPAS_247_ONLY"
+        }
+      };
+      localStorage.setItem(SYNC_KEY, JSON.stringify(payload));
+      bc?.postMessage({ type: "CATALOG_UPDATED", payload });
+    }
+
+    function saveConfig(cfg, shouldBroadcast = true) {
+      const clean = {
+        bankChannel: (cfg.bankChannel || "").trim() || DEFAULT_CFG.bankChannel,
+        accountNumber: (cfg.accountNumber || "").trim() || DEFAULT_CFG.accountNumber,
+        accountName: (cfg.accountName || "").trim() || DEFAULT_CFG.accountName,
+        headerFbLink: (cfg.headerFbLink || "").trim() || DEFAULT_CFG.headerFbLink,
+        defaultBgm: (cfg.defaultBgm || "").trim() || DEFAULT_CFG.defaultBgm,
+        qrUrl: (cfg.qrUrl || "").trim() || DEFAULT_CFG.qrUrl,
+        paymentMode: "VIETQR_NAPAS_247_ONLY"
+      };
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(clean));
+      if (shouldBroadcast) broadcastCatalog(clean);
+      applyConfigToUI(clean);
+    }
+
+    function applyConfigToUI(cfg) {
+      $("bankVal").textContent = cfg.bankChannel;
+      $("stkVal").textContent = cfg.accountNumber;
+      $("nameVal").textContent = cfg.accountName;
+      $("qrImg").src = cfg.qrUrl || DEFAULT_QR;
+
+      $("cfgBank").value = cfg.bankChannel;
+      $("cfgStk").value = cfg.accountNumber;
+      $("cfgName").value = cfg.accountName;
+      $("cfgFb").value = cfg.headerFbLink;
+      $("cfgBgm").value = cfg.defaultBgm;
+      $("cfgQrUrl").value = cfg.qrUrl === DEFAULT_QR ? "" : cfg.qrUrl;
+
+      $("adminJson").value = JSON.stringify({ config: cfg, lockedBills: getOrders() }, null, 2);
+      updateNotePreview();
+    }
+
+    function updateNotePreview() {
+      const name = $("customerName").value.trim() || "(Chưa nhập)";
+      const pkg = $("packageName").value.trim() || "(Chưa nhập)";
+      const os = $("osType").value;
+      $("notePreview").value = `Chào NAVIP.com, mình đã chuyển khoản:
+- Khách: ${name}
+- Gói: ${pkg} (${os})
+- STK nhận: ${$("stkVal").textContent} (${$("bankVal").textContent})`;
+    }
+
+    function renderOrders() {
+      const orders = getOrders();
+      $("orderCount").textContent = `${orders.length} đơn`;
+      const tbody = $("ordersBody");
+      if (!orders.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Chưa có đơn nào.</td></tr>';
+      } else {
+        tbody.innerHTML = orders
+          .map((o) => `<tr><td>${o.customerName}</td><td>${o.packageName || "-"}</td><td>${o.osType}</td><td>${o.status}</td></tr>`)
+          .join("");
+      }
+      $("adminJson").value = JSON.stringify({ config: getConfig(), lockedBills: orders }, null, 2);
+    }
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".view-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("view-" + btn.dataset.view).classList.add("active");
+      });
+    });
+
+    ["customerName", "packageName", "osType"].forEach((id) => {
+      $(id).addEventListener("input", updateNotePreview);
+      $(id).addEventListener("change", updateNotePreview);
+    });
+
+    $("btnCopyStk").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("stkVal").textContent.trim());
+        showToast("Đã copy STK");
+      } catch {
+        showToast("Không copy được");
+      }
+    });
+
+    $("confirmForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const orders = getOrders();
+      orders.unshift({
+        customerName: $("customerName").value.trim(),
+        packageName: $("packageName").value.trim(),
+        contactLink: $("contactLink").value.trim(),
+        osType: $("osType").value,
+        status: "Chờ xác nhận",
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      renderOrders();
+      updateNotePreview();
+      try {
+        await navigator.clipboard.writeText($("notePreview").value);
+        showToast("Đã lưu đơn & copy nội dung");
+      } catch {
+        showToast("Đã lưu đơn");
+      }
+    });
+
+    $("cfgQrFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        $("cfgQrUrl").value = String(reader.result || "");
+        showToast("Đã nạp ảnh QR mới");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("btnSaveConfig").addEventListener("click", () => {
+      saveConfig({
+        bankChannel: $("cfgBank").value,
+        accountNumber: $("cfgStk").value,
+        accountName: $("cfgName").value,
+        headerFbLink: $("cfgFb").value,
+        defaultBgm: $("cfgBgm").value,
+        qrUrl: $("cfgQrUrl").value || DEFAULT_QR
+      }, true);
+      showToast("Đã lưu & đẩy cấu hình sang Web con");
+    });
+
+    $("btnResetConfig").addEventListener("click", () => {
+      saveConfig(DEFAULT_CFG, true);
+      $("cfgQrFile").value = "";
+      showToast("Đã khôi phục mặc định");
+    });
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    $("btnExportCatalog").addEventListener("click", () => {
+      const cfg = getConfig();
+      const catalog = {
+        version: Date.now(),
+        updatedAt: new Date().toISOString(),
+        headerFbLink: cfg.headerFbLink,
+        defaultBgm: cfg.defaultBgm,
+        payment: {
+          bankChannel: cfg.bankChannel,
+          accountNumber: cfg.accountNumber,
+          accountName: cfg.accountName,
+          qrUrl: cfg.qrUrl,
+          paymentMode: "VIETQR_NAPAS_247_ONLY"
+        }
+      };
+      downloadFile("catalog.json", JSON.stringify(catalog, null, 2), "application/json");
+      showToast("Đã xuất catalog.json");
+    });
+
+    $("btnExportJson").addEventListener("click", () => {
+      downloadFile("orders-v12.json", JSON.stringify(getOrders(), null, 2), "application/json");
+      showToast("Đã xuất JSON");
+    });
+
+    $("btnExportCsv").addEventListener("click", () => {
+      const orders = getOrders();
+      const header = "customerName,packageName,osType,status,createdAt";
+      const rows = orders.map((o) =>
+        [o.customerName, o.packageName, o.osType, o.status, o.createdAt]
+          .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      downloadFile("orders-v12.csv", [header, ...rows].join("\n"), "text/csv;charset=utf-8");
+      showToast("Đã xuất CSV");
+    });
+
+    $("btnClearOrders").addEventListener("click", () => {
+      localStorage.removeItem(ORDERS_KEY);
+      renderOrders();
+      showToast("Đã xóa lịch sử");
+    });
+
+    $("btnExportLockedBills").addEventListener("click", () => {
+      downloadFile("LOCKED_BILLS.json", JSON.stringify(getOrders(), null, 2), "application/json");
+      showToast("Đã xuất LOCKED_BILLS.json");
+    });
+
+    $("btnImportAdminJson").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse($("adminJson").value);
+        if (parsed.config) saveConfig(parsed.config, true);
+        if (Array.isArray(parsed.lockedBills)) {
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(parsed.lockedBills));
+          renderOrders();
+        }
+        showToast("Đã import JSON");
+      } catch {
+        showToast("JSON không hợp lệ");
+      }
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === ORDERS_KEY) renderOrders();
+      if (e.key === CONFIG_KEY) applyConfigToUI(getConfig());
+    });
+
+    applyConfigToUI(getConfig());
+    renderOrders();
+  </script>
+</body>
+</html>
